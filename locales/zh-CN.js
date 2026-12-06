@@ -6,6 +6,7 @@ window.GUIDE_LOCALES["zh-CN"] = {
   name: "简体中文",
   pageTitle: "Google AI 权益领取指南",
   brandTitle: "Google AI 权益领取指南",
+  metaDescription: "Google AI Pro、Ultra 5x 与 Ultra 20x 订阅权益领取清单与操作步骤，涵盖每月 $10–$100 API 赠金、Colab GPU 算力、Flow 视频与商用配乐、NotebookLM、1+5 家庭共享及常用 CLI 命令。",
   ui: {
     nav: {
       claim: "领取步骤",

@@ -1,0 +1,343 @@
+# Google AI Benefits Guide — Complete Reference (EN / ZH-CN)
+
+Canonical URL: https://google-ai.qiwihui.com/
+English URL: https://google-ai.qiwihui.com/?lang=en
+
+## Overview
+
+- English: Step-by-step claim guide and tier comparison for Google AI Pro, Ultra 5x, and Ultra 20x covering $10-$100 monthly API credits, Colab GPU units, Flow, Flow Music, NotebookLM, 1+5 family sharing, and CLI prompts.
+- 简体中文: Google AI Pro、Ultra 5x 与 Ultra 20x 订阅权益领取清单与操作步骤，涵盖每月 $10–$100 API 赠金、Colab GPU 算力、Flow 视频与商用配乐、NotebookLM、1+5 家庭共享及常用 CLI 命令。
+
+### 6 Independent Quota Pools (Do Not Share Balances)
+
+- **Gemini Web / App**: Rolling 5-hour refresh + weekly cap
+- **Antigravity / agy**: Separate 5h + weekly cap (Gemini vs. Claude/GPT groups)
+- **AI Studio Web**: Daily-reset free pool (1M+ context)
+- **Monthly API Credits**: Issued monthly, 12-month rollover
+- **Colab Compute Units (CU)**: ~90-day rollover, metered by GPU
+- **Flow / Flow Music**: Video and music points billed separately
+
+### Plan Comparison (AI Pro vs Ultra 5x vs Ultra 20x)
+
+| Benefit | AI Pro · $19.99/mo | Ultra 5x · $99.99/mo | Ultra 20x · $199.99/mo |
+| --- | --- | --- | --- |
+| Gemini / Antigravity | 4x free tier · 1M context (Deep Research + separate agy pool) | 5x Pro quota (Priority Deep Think / Spark) | 20x Pro quota (High-frequency /swarm concurrency) |
+| API / Cloud Credits | $10 / mo ($120/yr) (Valid 12 mo · Primary only) | $40 / mo ($480/yr) (Valid 12 mo · Primary only) | $100 / mo ($1,200/yr) (Valid 12 mo · Primary only) |
+| Colab GPU Compute | 200 CU / mo (T4/L4/A100/G4 · No H100) | 1,000 CU / mo (Pro+) (All GPUs incl. H100 · 24h run + dual L4) | 2,000 CU / mo (Pro+) (All GPUs incl. H100 · High concurrency) |
+| Google Flow Video | 1,000 pts / mo + 50/day (Up to 1080p (free upscale ≤10s)) | 10,000 pts / mo + daily (4K upscale · Higher Veo quota) | 25,000 pts / mo + daily (4K upscale · Production volume) |
+| Flow Music | 10,000 pts / mo (Separate pool · Lyria 3.5 commercial) | 10,000-30,000 pts / mo (Usually 30,000 · Check account page) | 30,000 pts / mo (Same quota as Ultra 5x) |
+| NotebookLM | 300 sources / notebook (4-5x quota · Watermark-free export) | 500 sources / notebook (High concurrency · Watermark-free) | 600 sources / notebook (High concurrency · Watermark-free) |
+| Google One Storage | 5 TB (10 TB on some plans) (1+5 family sharing (AI stays primary)) | 20 TB (1+5 family sharing · Private per member) | 30 TB (1+5 family sharing · Private per member) |
+| YouTube & Lifestyle | YouTube Premium Lite (Paid term, primary · Region cashback) | Full YouTube Premium (Family or individual by region · 10% Store back) | Full YouTube Premium (Family or individual by region · 10% Store back) |
+| Genie 4 & Automation | Tasks + Auto browse (2 vCPU / 8GB VM · Excludes Genie 4) | Includes Genie 4 world model (Project Mariner + higher Tasks concurrency) | Includes Genie 4 world model (Project Mariner + higher Tasks concurrency) |
+
+### Retired Products & Legacy Pricing
+
+- Whisk is retired. Image remix tools moved into Google Flow.
+- Jules is winding down. It is now read-only and moving into the Antigravity cloud agent stack.
+- Firebase Studio closed to new signups. Sunset date is 2027-03-22. Use AI Studio Build for prototypes and Antigravity for full projects.
+- Legacy pricing split. The old $249.99/mo Ultra tier split into Ultra 5x ($99.99/mo, $40 credits) and Ultra 20x ($199.99/mo, $100 credits).
+
+## 18 Step-by-Step Claim Tasks (English)
+
+### Stage 1: Day-One Claims & Billing Safeguards (~10 min)
+
+#### Audit lifestyle and hardware perks for your account region (1 min)
+Available perks differ by country and between trial and paid periods. Check what is active on your account first.
+- Link: Open Google One Benefits (https://one.google.com/benefits)
+1. **Open the benefits overview**: Sign in to one.google.com/benefits with the primary Gmail account that holds the subscription.
+2. **Activate each visible perk**: Verify and enable active perks: YouTube Premium, Google Health Premium, Google Home Premium, and Google Store 10% back.
+- Done when: Eligible benefit cards for your region show Activated or Linked on the page.
+- Watch out: Free trials usually do not trigger the 10% Store hardware credit, and some regions list only core AI benefits.
+
+#### Claim monthly $10 / $40 / $100 API credits and link billing (3 min)
+Credits arrive only after you claim them and link a billing account. Each grant is valid for 12 months on the primary account.
+- Link: Open Developer Benefits (https://me.developers.google.com/benefits)
+1. **Open the claim portal**: Go to aistudio.google.com (Claim free API credits in the bottom-left) or me.developers.google.com/benefits (Join program → Benefits → Premium).
+2. **Link Cloud Billing and enable auto-apply**: Create or select a billing account, click Redeem and Continue, and check "Always use this billing account / Auto-apply future credits".
+3. **Attach billing and store your API key**: Link billing to your project at aistudio.google.com/api-keys, then save the key locally with 600 file permissions.
+   `mkdir -p ~/.config/video-gen && printf 'GEMINI_API_KEY=YOUR_KEY\n' > ~/.config/video-gen/.env && chmod 600 ~/.config/video-gen/.env`
+- Done when: Cloud Billing Credits lists the Google Developer Program benefit as Available.
+- Watch out: New Prepay billing accounts need at least a $5 top-up to stay positive. A $0 self-funded balance pauses service.
+
+#### Set a Cloud budget alert and turn off Auto-reload (2 min)
+Stop runaway loops or high-resolution video API jobs from draining credits and charging your card.
+- Link: Open Cloud Billing (https://console.cloud.google.com/billing)
+1. **Turn off Auto-reload**: In Google Cloud Billing settings, confirm "Auto-reload" is disabled.
+2. **Set a monthly budget threshold**: Open Budgets & alerts and set a monthly alert matching your credit tier ($10 / $40 / $100).
+- Done when: The Billing console shows an active monthly budget alert and Auto-reload is off.
+
+#### Turn on 5TB / 20TB / 30TB 1+5 family sharing (2 min)
+Cloud storage is not shared with family members automatically. The manager must turn sharing on for up to 5 members.
+- Link: Open Google One Settings (https://one.google.com/settings)
+1. **Enable family sharing**: Open one.google.com/settings on the primary account, expand "Manage family settings", and turn on "Share Google One with your family".
+2. **Invite family members**: Send up to 5 invitations (6 people total including the manager; photos, emails, and files stay private per member).
+- Done when: Family settings shows sharing is active and invited members appear in the member list.
+- Watch out: API credits, Colab CUs, and Pro YouTube Lite stay on the primary account. Family members must be 18+ for AI tools.
+
+#### Sign in separately to activate Flow Music Plus (1 min)
+Metered separately from Flow video points (10,000 to 30,000 pts/mo). Lyria 3.5 includes commercial usage rights.
+- Link: Open Flow Music (https://flowmusic.app)
+1. **Activate the music pool**: Visit flowmusic.app (or flowmusic.google) and click Log in in the top-right with your subscribed primary account.
+2. **Test generation and export**: Generate a sample track and click "... → Download" at the bottom to verify MP3/WAV export.
+- Done when: The top-right profile menu shows Flow Music Plus active with your monthly music credit balance.
+
+#### Connect Chrome Gemini side-panel Connected Apps (1 min)
+Without connector authorization, the Chrome side panel cannot read your Gmail, Drive, YouTube, or Google Photos.
+- Link: Open Connected Apps (https://gemini.google.com/customize/connectors)
+1. **Authorize all four integrations**: Open the connectors page in standard Chrome (not Incognito) and click "+" next to Google Workspace, Search, YouTube, and Photos.
+2. **Test in a new tab**: Press Ctrl+G (Mac) or Alt+G (Win) to open the side panel and ask for the subject of your latest email with an attachment.
+- Done when: The side panel returns the exact subject line from your inbox.
+
+#### Turn on network access for Gemini Tasks remote computer (1 min)
+Includes a 2-vCPU, 8GB Debian 12 sandbox with US outbound access for quick scripts and parallel sub-agent research.
+- Link: Open Gemini Settings (https://gemini.google.com/)
+1. **Open Task settings**: Sign in at gemini.google.com and click Settings (bottom-left) → Task settings.
+2. **Enable remote network access**: Turn on "Network access for remote computer", then switch chat mode to Task to run commands or research.
+- Done when: In Task mode, Gemini can run web searches and write results directly to Google Docs.
+
+### Stage 2: Core Developer & Creator Toolchain Setup
+
+#### Check Colab CU balance and install google-colab-cli (5 min)
+Pro gets 200 CU/mo and Ultra gets 1,000 to 2,000 CU/mo. The CLI lets terminals and agents allocate GPUs, run jobs, and stop cleanly.
+- Link: Open Google Colab (https://colab.research.google.com/)
+1. **Verify CU balance on the web**: Sign in at colab.research.google.com and check Connect menu → View resources to confirm this month's CUs arrived.
+2. **Install CLI and grant full OAuth scopes**: Install the CLI and run usage. Select ALL scopes (drive.file, Colab, Cloud, and email) on the consent screen to avoid 401 errors.
+   `uv tool install google-colab-cli && colab usage`
+3. **Smoke-test on T4 and check sessions**: Run a quick verification script on a low-rate T4 and confirm no stray sessions remain.
+   `colab run --gpu T4 check_gpu.py && colab sessions`
+- Done when: colab usage returns your remaining compute units and colab sessions lists no active runtimes.
+
+#### Set Colab spend rules and auto-stop timeouts (3 min)
+Idle runtimes keep burning CUs per hour, and usage reporting lags by 10 to 30 minutes.
+1. **Add the 7 Colab spend rules**: Copy Prompt #4 (Colab spend rules) into your agent rules file: check usage first, ask before A100/G4/H100, and never buy extra CUs.
+2. **Run long jobs in background with local fallback**: For jobs over 30 minutes, launch remotely with start_new_session=True and a DONE marker, poll every 30-45s locally, and stop inside try/finally.
+3. **Pace retries and run off-peak**: Wait 30s between GPU allocation retries and run during off-peak hours (UTC 22:00-03:00 or 06:00-12:00). Never hammer the allocator.
+- Done when: Your agent reports balance and GPU type before heavy jobs and calls colab stop on completion.
+
+#### Configure Antigravity CLI and Orchestrator split routing (3 min)
+Antigravity has a separate quota pool from Gemini App and AI Studio. Split routing stretches your weekly limit.
+1. **Check pool balances and models**: Run agy in your terminal, type /usage to inspect Gemini vs. Claude/GPT pool limits, and list available models.
+   `agy models`
+2. **Enable Orchestrator routing**: In desktop Settings > Models > Orchestrator Settings, enable split routing so strong models plan and faster models edit code.
+3. **Keep global rules tight and load skills on demand**: Keep global rules under one screen, move large guides into /skills loaded on demand, and run /compact on long sessions.
+- Done when: /usage displays both model-group balances and Orchestrator routing is enabled in desktop settings.
+
+#### Set up Google Drive shared bus and gws CLI (4 min)
+Send 100-page PDFs and long video reviews to AI Studio or Gemini App, write plans to Drive, and build code in Antigravity.
+- Link: View gws CLI Repo (https://github.com/googleworkspace/cli)
+1. **Sync a shared Drive folder**: Sync repos, architecture rules, and status docs to Google Drive (Mac users can also use Gemini Desktop Work mode for direct local file access).
+2. **Split work by quota pool**: Run research and video review in AI Studio's daily pool, write specs to Drive, and handle code edits and unit tests in Antigravity.
+- Done when: Both Gemini App and Antigravity can read the same plan file in Drive.
+- Watch out: Drive is not Git. Never let two clients write to the same file at the same time.
+
+#### Install NotebookLM importers and create your first notebook (3 min)
+Supports 300 to 600 sources per notebook. Batch extensions fill a notebook with reports and YouTube playlists in minutes.
+- Link: Open NotebookLM (https://notebooklm.google.com/)
+1. **Install batch importer extensions**: Add NotebookLM Web Importer, YouTube to NotebookLM, or NotebookLM Tools in Chrome.
+2. **Ingest primary sources and extract facts**: Load 20 to 80 high-signal sources into one notebook, then run the Fact Extraction prompt to build a cited evidence table.
+- Done when: Your notebook holds multiple imported articles or videos and returns an answer or podcast with clickable citations.
+
+#### Set up Flow Ingredients character lock and Scenebuilder (5 min)
+Lock character sheets with free Nano Banana 2 images first, test motion at 360p, then upscale winners to 1080p or 4K.
+- Link: Open Google Flow (https://flow.google.com/)
+1. **Generate three-view character sheets**: Use Nano Banana 2 inside Flow to generate front, side, and full-body sheets for Ingredients. Always re-upload the original sheet for each new scene.
+2. **Draft at 360p and verify the 15s setting**: When attaching a reference video, verify the bottom bar shows 15s and the point cost before submitting so you do not hit an 8s image slot.
+3. **Chain shots and upscale for free**: Use Extend for continuous action and Jump To for cuts, then export at 1080p (free up to 10s) or Ultra 4K.
+- Done when: You produce a character-consistent 360p test clip and export a high-resolution final version.
+
+#### Configure Scheduled morning briefings and Meet / Calendar (3 min)
+Replace third-party paid meeting and scheduling tools with built-in Workspace tools.
+1. **Create a daily 7:30 AM briefing**: Open Scheduled in the gemini.google.com left sidebar and paste the Morning Briefing prompt to summarize unread emails and today's calendar.
+2. **Enable 24h Meet and Calendar booking pages**: Test Google Meet cloud recording and Take notes for me, then create an external appointment booking link in Google Calendar.
+- Done when: Scheduled lists the active daily task and your Calendar booking link opens properly.
+
+### Stage 3: Monthly Audit & Expiration Prevention
+
+#### Check monthly Cloud credit grants and Prepay balance (Monthly)
+Confirm this month's $10 / $40 / $100 grant posted and your self-funded balance stays above $0.
+1. **Inspect the Credits ledger**: Open Google Cloud Billing → Credits and confirm the new monthly batch posted (12-month rollover; statements can lag by 1 day).
+2. **Check Prepay positive balance**: If using a Prepay account, verify your self-funded balance is above $0 so credit spending does not pause.
+- Done when: The current month's credit batch is visible and Available, and API key calls succeed.
+
+#### Clear Colab zombie sessions and burn expiring CUs (Monthly)
+CUs roll over for about 90 days (capped near 600 on Pro). Spend expiring units on batch upscaling or transcription.
+1. **Inspect balance and active runtimes**: Check for forgotten Colab runtimes and units nearing the 90-day mark.
+   `colab usage && colab sessions`
+2. **Queue batch jobs for expiring units**: Route backlog video upscaling, faster-whisper subtitles, or Blender batch renders to an L4 runtime.
+- Done when: No stray sessions are running and expiring CUs are queued into batch jobs.
+
+#### Spend Flow video and Flow Music points before month-end (Monthly)
+Both pools reset monthly. Spend the 50 daily video points first each day before touching your monthly balance.
+1. **Check remaining balances in both pools**: Open the top-right account panels on flow.google.com and flowmusic.app to verify remaining monthly points.
+2. **Batch-generate reusable assets before reset**: Generate stock BGM stems and B-roll clips before your monthly cycle resets.
+- Done when: Expiring monthly points are converted into reusable audio or video assets before reset.
+
+#### Monitor pool limits and switch pools before throttling (Daily)
+When one pool hits its 5-hour or weekly cap, move the task to another independent pool so work keeps moving.
+1. **Check live usage**: Run /usage in agy CLI for coding pool balances and visit gemini.google.com/usage for web/app limits.
+2. **Shift heavy loads across pools**: When coding pools tighten, move document synthesis and long video review to AI Studio's daily pool or Gemini Work mode.
+- Done when: Work shifts to a spare pool before rate limits block your main workflow.
+
+## 18 项领取与巡检步骤（简体中文）
+
+### 阶段一：开通当天必领与防扣费（约 10 分钟）
+
+- **核对账号地区的生活与硬件福利**（1 分钟）：不同国家/地区、试用期与正式期开放项目差异很大，先确认已亮起的权益。 完成标志：页面中符合你所在地区的福利卡片状态已变为已激活或已绑定。
+- **领取每月 $10 / $40 / $100 API 赠金并绑定结算**（3 分钟）：不主动领取并绑定结算账号不会到账；每笔 12 个月有效且仅限主账号。 完成标志：Cloud Billing 赠金页显示 Google Developer Program benefit 且状态为可用。
+- **锁死 Cloud 预算告警并关闭 Auto-reload**（2 分钟）：防止脚本死循环或高分辨率视频 API 调用打穿赠金后反扣信用卡。 完成标志：Billing 面板已显示生效的月度预算告警，且 Auto-reload 处于关闭状态。
+- **手动开启 5TB / 20TB / 30TB 1+5 家庭共享**（2 分钟）：云盘空间不会自动共享给家人，必须管理员手动开启（最多拉 5 名成员）。 完成标志：家庭设置页显示共享已开启，成员列表可看到受邀成员已加入。
+- **单独登录激活 Flow Music Plus 商用配乐池**（1 分钟）：与 Flow 视频积分完全分开结算（10,000–30,000 点/月），Lyria 3.5 自带商用授权。 完成标志：右上角头像面板显示 Flow Music Plus 已激活及当月音乐积分余额。
+- **打通 Chrome Gemini 侧栏 Connected Apps**（1 分钟）：不授权关联应用，浏览器侧栏无法读取你的 Gmail、Drive、YouTube 和相册。 完成标志：侧栏能准确报出你邮箱里的真实邮件标题。
+- **开启 Gemini Tasks 远程云电脑联网权限**（1 分钟）：自带 2 核 8G Debian 12 美国出口沙箱，可跑临时脚本与多子智能体并行调研。 完成标志：Task 模式下可以让它执行联网检索并输出到 Google Docs。
+
+### 阶段二：核心开发与创作工具链配置
+
+- **核对 Colab 算力并配置 google-colab-cli**（5 分钟）：Pro 200 / Ultra 1,000–2,000 CU/月；让终端与 Agent 直接借卡、跑活、自动关机。 完成标志：colab usage 能正常返回剩余单元，且 colab sessions 列表为空。
+- **配置 Colab 防烧卡规则与超时停机保险丝**（3 分钟）：挂机发呆照样按小时扣 CU，且扣费显示有 10–30 分钟延迟。 完成标志：Agent 执行重任务前会先报余额与型号，任务结束后自动执行 colab stop。
+- **配置 Antigravity CLI 与规划/执行分流**（3 分钟）：Antigravity 与 Gemini App、AI Studio 分属不同独立池，分流可大幅拉长周配额。 完成标志：/usage 能查看双分组额度，桌面端 Orchestrator 开关处于启用状态。
+- **打通 Google Drive 共享总线与 gws CLI**（4 分钟）：把读百页 PDF、审长片丢给 AI Studio / Gemini App，方案落盘 Drive 后由 Antigravity 写代码。 完成标志：Gemini App 与 Antigravity 均能读取同一份 Drive 方案文件。
+- **安装 NotebookLM 抓取插件并建首本知识库**（3 分钟）：单本支持 300–600 来源，配合扩展 3 分钟灌满研报与 YouTube 播单。 完成标志：Notebook 内成功导入多篇网页/视频，并生成一条带可点击引用的回答或播客。
+- **跑通 Flow Ingredients 锁角与 Scenebuilder 续拍**（5 分钟）：先用不扣点的 Nano Banana 2 锁好角色标准脸，360p 试动作后再升 1080p/4K。 完成标志：成功出片一条角色一致的 360p 试拍短片并导出高画质成品。
+- **配置 Scheduled 晨间简报并启用 Meet / Calendar**（3 分钟）：用内置 Workspace 权益替代第三方付费会议与预约工具。 完成标志：Scheduled 列表已显示激活的定时任务，Calendar 预约页链接可正常打开。
+
+### 阶段三：每月巡检与防过期
+
+- **每月核对 Cloud 赠金批次与 Prepay 余额**（月检）：确认当月 $10 / $40 / $100 赠金已自动入账，且自付余额大于 $0。 完成标志：当月新增赠金可见且可用，API Key 调用正常。
+- **每月清理 Colab 僵尸会话并消耗临期 CU**（月检）：CU 约 90 天滚存（Pro 约 600 封顶），快到期的算力拿来跑批量超分或转录。 完成标志：无残留运行中会话，临期 CU 已排入批处理消耗。
+- **月末前用完 Flow 视频点与 Flow Music 积分**（月检）：两套积分池均按月结算，日常优先消耗每天 50 点当天清零额度。 完成标志：重置前剩余月度点数已转化为可用音频或视频素材。
+- **日常监控各池余量并及时切换备用池**（日常）：单一池触及 5h 或周上限时切到其他独立池，不中断当前工作。 完成标志：触限流前完成任务转移，主流程无阻塞。
+
+## 5 Cross-Tool Workflows
+
+### Workflow 1: Three Parallel Pools + Google Drive Shared Memory Bus
+Split research, video review, and coding across separate pools and hand off via Drive (or Mac Gemini Work mode) without copy-paste.
+- Step 1 · Cloud Prep — **Two-way Google Drive**: Sync repos, architecture rules, progress notes, and skills into a Drive folder (or read/write with gws CLI).
+- Step 2 · AI Studio Daily Pool — **Long Videos & 100-Page Docs**: Send heavy reading and long video reviews to AI Studio's daily 1M+ context pool without spending coding quota.
+- Step 3 · Gemini App Pool — **Deep Research & Planning**: Research competitors and public docs, then write a clear spec or task list to your Drive inbox.
+- Step 4 · Antigravity Pool — **Code & Test with agy**: Antigravity reads the Drive spec, edits files, runs unit tests, and cross-reviews code with Gemini App.
+- Tip: Drive is not Git. Never write to the same file from both tools at once. Gemini App cannot delete files, and Orchestrator routing in Antigravity stretches weekly limits.
+
+### Workflow 2: Gemini 4 + Antigravity 3-Channel Auto Video Loop
+Antigravity directs the pipeline: analyze reference clip → reverse-engineer prompts → generate sheets → pick channel → re-mux audio → inspect 6 frames.
+- Step 1 · Breakdown — **Gemini 4 Review + Sheets**: Analyze camera pacing in the source clip and build character sheets (bind characters by clothing, not left/right position).
+- Step 2 · Channel A (Async) — **Gemini API (Monthly Credits)**: Clips ≤10s, audio stripped, draft at 360p first. Best for hands-off background polling.
+- Step 3 · Channel B (Depth Map) — **Google Flow (Member Points)**: Supports 15s clips. Convert live-action sources to Depth-Anything-V2 grayscale depth maps first; Nano Banana 2 images cost 0 points.
+- Step 4 · Channel C & QA — **Fallback CLI + 6-Frame Grid**: Route >15s multi-person swaps to external CLIs with tail-frame chaining, re-mux original audio, and inspect 6 frames side by side.
+- Tip: AI Pro is enough to validate the pipeline (about $6 in API credits and 268 Flow points for two test rounds). Upgrade to Ultra 5x/20x for daily volume.
+
+### Workflow 3: Ultra Production Relay (Gemini as Showrunner)
+Lock text scripts and character sheets first, produce music and video next, and offload heavy rendering to Colab.
+- Step 1 · Showrunner — **Script & Storyboard in Gemini**: Lock the MV or short structure, dialogue, shot framing, and tool-specific prompts.
+- Step 2 · Visuals & Audio — **Nano Banana + Flow Music**: Generate all character-locked keyframes at once, produce the song in Flow Music (Lyria), and log chorus timestamps.
+- Step 3 · Render & Compute — **Flow + Colab (L4/A100)**: Animate keyframes in Flow, or run Blender ray tracing, ComfyUI MiniMax H3, and FlashVSR+ 2K upscaling on Colab.
+- Step 4 · Review & Polish — **Harsh Critic + Humanizer**: Pass rough cuts through the strict critic prompt second by second, then polish captions with the humanizer prompt and verify manually.
+- Tip: Gemini timestamps can drift slightly, so scrub the timeline yourself. Video generation costs the most, so always run it last.
+
+### Workflow 4: Tasks / Deep Research → Docs → NotebookLM Distillation
+Built for industry research, long articles, and course prep: gather sources in parallel, then lock every citation in NotebookLM.
+- Step 1 · Parallel Research — **Tasks / Deep Research**: Run parallel sub-agents across authoritative reports and sites to generate a cited Google Doc.
+- Step 2 · Batch Ingest — **Web Importer → NotebookLM**: Load Docs, official PDFs, and captioned YouTube playlists into one notebook (Pro 300 / Ultra 500-600 sources).
+- Step 3 · Fact Extraction — **Numbered Facts & Outline**: Extract hard numbers, source conflicts, and contrarian insights tied to citation IDs before writing prose.
+- Step 4 · Multi-Format Output — **Podcast + Slides + Draft**: Export watermark-free two-host podcasts and slide decks in Studio while drafting sections back in Gemini.
+- Tip: Adding new sources does not update existing podcasts or slide decks automatically. Click regenerate after adding sources.
+
+### Workflow 5: Ultrabook + Antigravity + CLI Stack
+Control cloud A100/L4 GPUs, GCP credits, Google Drive, and Flow from one terminal without a heavy workstation GPU.
+- CLI 1 · Compute — **google-colab-cli**: Run upscaling, Blender, and MiniMax H3 on T4/L4/A100 and auto-run colab stop on exit.
+- CLI 2 · Billing — **Developer Program Link**: Bind monthly $10-$100 credits to Cloud Billing so CLI tools and scripts deduct from credits first.
+- CLI 3 · Workspace — **gws (Workspace CLI)**: Sync large files across Drive, Gmail, Docs, and Sheets in one command without configuring rclone.
+- CLI 4 · Media — **Browser / Flow Hybrid**: Run 15s video generation and HD upscaling in Flow while local scripts slice clips, build depth maps, and mux audio.
+- Tip: Uploads over 15MB via colab upload can time out behind proxies. Split files into 1.5MB chunks or pull directly inside Colab via git clone or aria2c.
+
+## Colab GPU Selection & Rate Table
+
+| GPU Model | VRAM | Est. Rate | Best Fit & Notes |
+| --- | --- | --- | --- |
+| Tesla T4 | 15-16 GB | ~1.2 CU/hr | Instant fallback, faster-whisper 10x subtitles, light upscaling, smoke tests; 5.7x slower and 3x costlier than L4 in Blender |
+| NVIDIA L4 (Primary) | 22.5-24 GB | ~1.9-2.3 CU/hr | Best value (Ada RT Core): Blender ray tracing, MiniMax H3, FlashVSR+ 2K upscaling, Z-Image-Turbo, MinerU, Hunyuan3D |
+| NVIDIA A100 | 40 / 80 GB | ~8.2-11.0 CU/hr | No RT cores; skip Blender and upscaling. Reserve for 80GB VRAM multi-reference AI video pipelines |
+| NVIDIA G4 | 96 GB | ~10 CU/hr | 96GB VRAM serves 321B open LLMs (~102 tok/s); scarce, so allocate off-peak |
+| NVIDIA H100 (Ultra) | Flagship | High rate | Blocked on Pro; unlocked on Ultra with full quota and 24h background runs |
+
+## Tool Gotchas & Limits
+
+### API Credits & AI Studio
+- Tip: No-code integrations: paste your key into Immersive Translate, Cherry Studio, Chatbox, Obsidian Copilot, Pot/Bob, or n8n/Dify workflows.
+- Tip: AI Studio Build (aistudio.google.com/apps) turns prompts into web and Android prototypes with one-click Cloud Run deploy, replacing Firebase Studio.
+- Tip: Linking a paid Cloud Billing account moves API usage to the paid privacy tier where inputs are not used to train models.
+- Limit: For video models such as Omni 1.2 Flash, keep reference clips ≤10s with audio stripped. Default 720p costs ~$1.58/clip, so test at 360p first.
+- Limit: Billing credit balances update with a delay, so verify spend the next day and never hardcode API keys in public repos.
+
+### Google Colab Cloud GPU
+- Tip: Batch restoration: chain Real-ESRGAN upscaling, ffmpeg/RIFE frame interpolation, and RVM matting to ProRes 4444 .mov in resumable 20s windows.
+- Tip: Use L4 for Blender ray tracing with --denoiser oidn (Ada RT Cores beat A100 and T4 on cost); pull ComfyUI weights with aria2c -x 16 -s 16 in 2-5 min.
+- Tip: High-throughput batch jobs: faster-whisper 10x subtitles, Qwen3-TTS voiceovers, MinerU PDF-to-MD, Hunyuan3D (remove white backgrounds first), and 321B models on 96GB G4.
+- Limit: Idle runtimes still burn CUs and reporting lags 10-30 minutes. Run >30m jobs with start_new_session=True + short polling, and split uploads >15MB into 1.5MB chunks.
+- Limit: Never run rapid-fire GPU retry loops, and never use Colab for proxies, mining, live streaming, or unauthorized synthesis.
+
+### Google Flow & Flow Music
+- Tip: Character lock: generate front/side/full-body sheets with free Nano Banana 2, save to Ingredients, and re-upload the original sheet per scene. Chain with Extend or Jump To.
+- Tip: Live-action reference pass: convert source video locally with Depth-Anything-V2 into a grayscale depth map, attach under Video in Flow, and confirm 15s before submitting.
+- Tip: Prompt Flow Music by 6 elements (theme, mood, genre, vocals, BPM, instruments) and export MP3/WAV with commercial rights.
+- Limit: Confirm the bottom duration shows 15s before generating so the picker does not fall back to an 8s image slot. Flow clips ≤10s upscale for free inside Flow.
+- Limit: Unofficial wrappers like gflow-cli handle images only and risk breakage or account flags. Use the web UI for production output.
+
+### Multi-Pool Stack: Gemini App + agy + AI Studio
+- Tip: Send 100-page PDFs and second-by-second video reviews to AI Studio's daily-reset pool while Antigravity edits code and runs tests.
+- Tip: Mac Gemini Desktop Work mode reads local files directly and uses an MCP quota separate from Antigravity.
+- Tip: Core agy controls: /model to switch models, /effort to tune reasoning depth, /swarm for parallel agents, and /compact to trim context.
+- Limit: Google Drive sync folders are not Git. Never edit the same file in both apps at once, and note that Gemini App cannot delete files.
+
+### Gemini Tasks VM & Scheduled Actions
+- Tip: Switch to Task mode as a temporary VPS when you need US outbound connectivity, quick Python checks, or GitHub repo pulls.
+- Tip: Let parallel sub-agents in Tasks run industry or competitor research straight into a cited Google Doc for NotebookLM import.
+- Limit: Tasks sandboxes are ephemeral. Save important outputs to Drive and never leave private keys inside the VM.
+
+### NotebookLM High-Quota Research Studio
+- Tip: Long-form writing loop: load 20-80 primary sources with Web Importer, extract numbered facts and an outline first, then draft sections in Gemini.
+- Tip: Select specific source checkboxes for targeted Q&A and export watermark-free two-host podcasts (Deep Dive / Brief / Critique) or editable PDF slides.
+- Tip: When the 5-hour generation cap hits, click Generate later to queue background completion.
+- Limit: YouTube import depends on transcripts/captions, so silent screen demos miss visual content. Regenerate podcasts and slides manually after adding new sources.
+
+### Chrome Auto browse & Side Panel
+- Tip: Click "Ask Gemini" in the top-right to start multi-site price checks or cart prep. Approve the plan and take over anytime when the blue control border appears.
+- Tip: Type @gemini + Tab in the address bar, type @ in the side panel to compare up to 10 open tabs, or export timestamped YouTube summaries to Docs/Keep.
+- Limit: Side-panel tools and Connected Apps do not work in Incognito. Take over manually for logins, permissions, and final checkout.
+
+### Workspace AI Suite + gws CLI
+- Tip: Replace paid SaaS with Google Meet (24h calls, Drive recording, Take notes for me) and Google Calendar external booking pages.
+- Tip: Sheets Canvas builds KPI cards, linked filters, and anomaly rows from prompts and writes native formulas when you click Approve; Gmail side panel turns deadlines into Docs.
+- Tip: Save recurring style guides and SOPs as custom Gems to complement Chrome and Skills.
+- Limit: Newer buttons such as Sheets Build Beta roll out gradually by region, so check your own Workspace UI.
+
+### Project Genie (Genie 4) & Google Labs
+- Tip: Genie 4 builds playable 3D worlds with audio from one prompt and injects new objects mid-run (2-4s response). Use Colab scripts for long clips if the web UI lags.
+- Tip: Score long raw Colab recordings second by second in Gemini to pick the cleanest segments before editing.
+- Tip: Labs also unlocks Stitch (prompt-to-UI prototypes), Pomelli (brand-matched marketing visuals), and Google Photos video tools.
+- Limit: Project Genie is Ultra-only, so it does not appear on Pro accounts. Mid-run injected objects can spawn small or far away.
+
+### 5TB-30TB Cloud Storage & 1+5 Family Group
+- Tip: Mount Google Drive in Colab as a high-capacity transfer disk for raw video batches, Blender scenes, and ComfyUI checkpoints.
+- Tip: Combine desktop sync or gws CLI as the shared cloud directory across all AI pools.
+- Limit: Family members share total storage capacity while keeping photos, emails, and files private. AI/developer credits and Pro YouTube Lite stay on the primary account.
+
+### Lifestyle Perks, Hardware Cashback & Dev Credits
+- Tip: Once YouTube, Home, or Health activates on your regional benefits page, cancel overlapping standalone subscriptions.
+- Tip: Paid terms in supported countries earn 10% Store credit on Pixel, Watch, Buds, and Nest; Developer Program adds Cloud Skill Badge credits and NVIDIA Developer eligibility.
+- Limit: Free trial months usually do not earn the 10% Store credit. Regional Ultra benefits vary widely, so verify on your benefits page before assuming YouTube is included.
+
+## Frequently Asked Questions (FAQ)
+
+1. **How do I claim Google AI monthly API credits ($10 / $40 / $100)?**
+   Open aistudio.google.com or me.developers.google.com/benefits with the subscribed primary account, link a Google Cloud Billing account, click Redeem and Continue, and enable Auto-apply future credits. New Prepay accounts typically require at least a $5 top-up to remain active.
+2. **Are Gemini App, Antigravity, AI Studio, Colab, and Flow sharing one quota?**
+   No. They run on 6 separate metered pools that do not transfer balances: Gemini Web/App (5h rolling + weekly cap), Antigravity/agy (separate 5h + weekly cap), AI Studio Web (daily free pool), Monthly API credits (12-month validity), Colab CUs (~90-day rollover), and Flow/Flow Music.
+3. **Do Google Colab compute units expire, and which GPUs are unlocked?**
+   Colab CUs roll over for about 90 days (capped around 600 CU on Pro). AI Pro gets 200 CU/mo with T4, L4, A100, and G4 (H100 is locked). Ultra 5x/20x get 1,000/2,000 CU/mo with H100, 24h background runs, and dual L4 support.
+4. **What is shared in Google One 1+5 family sharing?**
+   Storage (5TB/20TB/30TB) is shared across up to 6 people while member photos, emails, and files stay private. Family sharing must be enabled manually. API credits, Colab CUs, and Pro YouTube Premium Lite are primary-account only.
+5. **Why is Flow Music empty or not showing my subscription?**
+   Flow Music Plus (10,000-30,000 pts/mo) has a separate credit pool and must be activated by signing in separately at flowmusic.app.
+6. **What happened to Whisk, Jules, and Firebase Studio?**
+   Whisk was merged into Google Flow. Jules is read-only and moving into Antigravity. Firebase Studio is closed to new signups with sunset on 2027-03-22; use AI Studio Build for prototypes and Antigravity for full projects.

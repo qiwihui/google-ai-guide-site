@@ -6,6 +6,7 @@ window.GUIDE_LOCALES["en"] = {
   name: "English",
   pageTitle: "Google AI Benefits Guide",
   brandTitle: "Google AI Benefits Guide",
+  metaDescription: "Step-by-step claim guide and tier comparison for Google AI Pro, Ultra 5x, and Ultra 20x covering $10-$100 monthly API credits, Colab GPU units, Flow, Flow Music, NotebookLM, 1+5 family sharing, and CLI prompts.",
   ui: {
     nav: {
       claim: "Claim Steps",

@@ -1,0 +1,31 @@
+# Google AI Benefits Guide (Google AI 权益领取指南)
+
+> Step-by-step claim guide and tier comparison for Google AI Pro, Ultra 5x, and Ultra 20x covering $10-$100 monthly API credits, Colab GPU units, Flow, Flow Music, NotebookLM, 1+5 family sharing, and CLI prompts.
+>
+> Google AI Pro、Ultra 5x 与 Ultra 20x 订阅权益领取清单与操作步骤，涵盖每月 $10–$100 API 赠金、Colab GPU 算力、Flow 视频与商用配乐、NotebookLM、1+5 家庭共享及常用 CLI 命令。
+
+## Canonical & Language Editions
+
+- [Default / Simplified Chinese (简体中文)](https://google-ai.qiwihui.com/): Interactive checklist, plan matrix, workflows, and CLI templates
+- [English Edition](https://google-ai.qiwihui.com/?lang=en): Full English guide, comparison matrix, workflows, and prompts
+- [Traditional Chinese (繁體中文)](https://google-ai.qiwihui.com/?lang=zh-TW): Traditional Chinese edition
+- [Japanese (日本語)](https://google-ai.qiwihui.com/?lang=ja): Japanese edition
+- [Full Markdown Knowledge Base](https://google-ai.qiwihui.com/llms-full.txt): Complete bilingual plain-text reference of all 18 claim steps, 6 quota pools, tier table, GPU rates, 5 workflows, and FAQs
+
+## Quick Tier Summary (AI Pro vs Ultra 5x vs Ultra 20x)
+
+| Benefit | AI Pro ($19.99/mo) | Ultra 5x ($99.99/mo) | Ultra 20x ($199.99/mo) |
+| --- | --- | --- | --- |
+| Monthly API / Cloud Credits | $10 / mo ($120/yr) | $40 / mo ($480/yr) | $100 / mo ($1,200/yr) |
+| Colab Compute Units | 200 CU / mo (T4/L4/A100/G4) | 1,000 CU / mo (incl. H100, 24h) | 2,000 CU / mo (incl. H100, 24h) |
+| Google Flow Video | 1,000 pts / mo + 50/day (1080p) | 10,000 pts / mo + daily (4K) | 25,000 pts / mo + daily (4K) |
+| Flow Music (Lyria 3.5) | 10,000 pts / mo | 10,000–30,000 pts / mo | 30,000 pts / mo |
+| NotebookLM | 300 sources / notebook | 500 sources / notebook | 600 sources / notebook |
+| Google One Storage | 5 TB (1+5 family share) | 20 TB (1+5 family share) | 30 TB (1+5 family share) |
+
+## Key Sections
+
+- [Claim Steps](https://google-ai.qiwihui.com/#claim): 18 step-by-step tasks across day-one activation, developer toolchain setup, and monthly rollover audits
+- [Plan Matrix](https://google-ai.qiwihui.com/#compare): Breakdown of the 6 independent quota pools, tier matrix, role priorities, and retired products (Whisk, Jules, Firebase Studio)
+- [Playbooks](https://google-ai.qiwihui.com/#playbooks): 5 cross-tool workflows and 11 tool-specific usage tips and gotchas
+- [CLI & Prompts](https://google-ai.qiwihui.com/#toolkit): Colab GPU selection table and 9 copy-ready CLI commands and prompt templates

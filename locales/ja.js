@@ -6,6 +6,7 @@ window.GUIDE_LOCALES["ja"] = {
   name: "日本語",
   pageTitle: "Google AI 特典ガイド",
   brandTitle: "Google AI 特典ガイド",
+  metaDescription: "Google AI Pro・Ultra 5x・Ultra 20x の特典受取手順とプラン比較ガイド。月次 $10–$100 API クレジット、Colab GPU、Flow、Flow Music、NotebookLM、ファミリー共有、定番 CLI コマンドを網羅。",
   ui: {
     nav: {
       claim: "取得手順",
