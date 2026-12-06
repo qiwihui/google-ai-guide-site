@@ -3,19 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Google AI 订阅权益指南与检查清单（基于 17 条主要来源帖）</title>
+<title>Google AI 权益领取指南</title>
 <style>
   :root {
     --bg: #fafaf8;
     --surface: #ffffff;
     --surface-2: #f4f4f1;
+    --surface-3: #eaeae4;
     --border: #e4e4df;
-    --border-strong: #d0d0c8;
+    --border-strong: #cfcfc7;
     --text: #18181b;
     --text-2: #52525b;
     --text-3: #71717a;
     --accent: #2563eb;
+    --accent-hover: #1d4ed8;
     --accent-soft: #eff6ff;
+    --accent-soft-hover: #dbeafe;
     --accent-border: #bfdbfe;
     --ok: #059669;
     --ok-soft: #ecfdf5;
@@ -26,9 +29,10 @@
     --danger: #dc2626;
     --danger-soft: #fef2f2;
     --danger-border: #fecaca;
-    --code-bg: #1e2028;
+    --code-bg: #181a20;
     --code-fg: #e4e4e7;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
     --radius: 12px;
     --radius-sm: 8px;
     --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -39,14 +43,17 @@
     --bg: #0f1115;
     --surface: #171a21;
     --surface-2: #1e222b;
+    --surface-3: #272c37;
     --border: #272b36;
     --border-strong: #373c4a;
     --text: #f4f4f5;
     --text-2: #a1a1aa;
     --text-3: #71717a;
     --accent: #60a5fa;
+    --accent-hover: #93c5fd;
     --accent-soft: #172554;
-    --accent-border: #1e3a8a;
+    --accent-soft-hover: #1e3a8a;
+    --accent-border: #2548a8;
     --ok: #34d399;
     --ok-soft: #064e3b;
     --ok-border: #065f46;
@@ -59,184 +66,74 @@
     --code-bg: #0b0d11;
     --code-fg: #e4e4e7;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
 
+  /* Header */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
 
   .header-inner {
-    max-width: 1180px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 14px 20px 10px;
-  }
-
-  .header-top {
+    padding: 0 20px;
+    min-height: 56px;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
   }
 
-  .brand h1 {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
     margin: 0;
-    font-size: 1.32rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: -0.015em;
-  }
-
-  .brand p {
-    margin: 3px 0 0;
-    font-size: 0.84rem;
-    color: var(--text-2);
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 120ms ease, border-color 120ms ease;
-    font-family: inherit;
-  }
-  .btn:hover { background: var(--surface-2); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.primary:hover { opacity: 0.92; }
-  .btn.sm { padding: 4px 10px; font-size: 0.78rem; }
-
-  .controls-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-  }
-
-  .tier-group {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .pill {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-2);
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 120ms ease;
-  }
-  .pill:hover { border-color: var(--border-strong); color: var(--text); }
-  .pill.active {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .search-progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    flex: 1 1 320px;
-    justify-content: flex-end;
-  }
-
-  .search-box {
-    position: relative;
-    flex: 1 1 210px;
-    max-width: 300px;
-  }
-  .search-box input {
-    width: 100%;
-    padding: 6px 28px 6px 11px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 0.84rem;
-    font-family: inherit;
-  }
-  .search-box input:focus { outline: 2px solid var(--accent-border); border-color: var(--accent); }
-  .search-clear {
-    position: absolute;
-    right: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: none;
-    color: var(--text-3);
-    cursor: pointer;
-    font-size: 0.9rem;
-    display: none;
-    padding: 2px 5px;
-  }
-  .search-clear.visible { display: block; }
-
-  .progress-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.82rem;
-    color: var(--text-2);
     white-space: nowrap;
-  }
-  .progress-track {
-    width: 110px;
-    height: 8px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--ok);
-    transition: width 200ms ease;
   }
 
   .nav-tabs {
     display: flex;
-    gap: 4px;
-    margin-top: 10px;
+    align-items: center;
+    gap: 2px;
     overflow-x: auto;
     scrollbar-width: none;
+    min-width: 0;
   }
   .nav-tabs::-webkit-scrollbar { display: none; }
 
@@ -244,90 +141,352 @@
     border: none;
     background: transparent;
     color: var(--text-2);
-    padding: 8px 14px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 500;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
     white-space: nowrap;
     font-family: inherit;
-    border-radius: 6px 6px 0 0;
+    transition: background 120ms ease, color 120ms ease;
   }
   .tab-btn:hover { color: var(--text); background: var(--surface-2); }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-soft); }
+  .tab-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 22px 20px 64px;
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+  /* Unified Button System */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease;
+  }
+  a.btn, a.btn:hover, a.btn:focus { text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn svg { flex-shrink: 0; }
 
-  .callout {
+  .btn-sm {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  .btn-soft {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .btn-soft:hover {
+    background: var(--accent-soft-hover);
+    border-color: var(--accent);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-2);
+    border-color: var(--text-3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-2);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .btn-ghost .chevron {
+    transition: transform 160ms ease;
+  }
+  .btn-ghost[aria-expanded="true"] {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .btn-ghost[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .btn-danger-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-3);
+  }
+  .btn-danger-ghost:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .btn-danger-ghost.is-confirming {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+  }
+  .btn-icon:hover {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .copy-btn {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .copy-btn:hover {
+    background: var(--surface-2);
+  }
+  .copy-btn.is-copied {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+
+  /* Segmented control & Chips */
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+  .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .cat-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
   }
-  .callout.info { background: var(--accent-soft); border-color: var(--accent-border); }
-  .callout.warn { background: var(--warn-soft); border-color: var(--warn-border); }
-  .callout.danger { background: var(--danger-soft); border-color: var(--danger-border); }
-  .callout.ok { background: var(--ok-soft); border-color: var(--ok-border); }
-  .callout-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-  .callout p, .callout ul { margin: 4px 0 0; font-size: 0.88rem; color: var(--text); }
-  .callout ul { padding-left: 18px; }
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .section-head {
+  /* Main Container & Toolbar */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 20px 64px;
+  }
+
+  .toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin: 22px 0 12px;
+    gap: 12px;
+    margin-bottom: 18px;
   }
-  .section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
-  .section-sub { font-size: 0.84rem; color: var(--text-2); }
 
+  .search-box {
+    position: relative;
+    flex: 1 1 220px;
+    max-width: 300px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    height: 36px;
+    padding: 0 30px 0 32px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-family: inherit;
+  }
+  .search-box input:focus {
+    outline: 2px solid var(--accent-border);
+    border-color: var(--accent);
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+    padding: 0;
+  }
+  .search-clear:hover { background: var(--surface-2); color: var(--text); }
+  .search-clear.visible { display: inline-flex; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Checklist Toolbar */
+  .checklist-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 220px;
+  }
+  .progress-track {
+    width: 140px;
+    max-width: 100%;
+    height: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    transition: width 220ms ease;
+  }
+  .progress-label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .checklist-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Badges */
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 6px;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 600;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text-2);
     white-space: nowrap;
   }
-  .badge.pro { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-  .badge.u5 { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
-  .badge.u20 { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
-  .badge.red { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+  .badge.ultra { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
 
-  .src-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-  .src-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-family: var(--font-mono);
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text-2);
-  }
-
-  /* Checklist */
+  /* Checklist Cards */
   .stage-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     overflow: hidden;
   }
   .stage-header {
@@ -338,18 +497,25 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
   }
-  .stage-header h3 { margin: 0; font-size: 0.98rem; font-weight: 700; }
-  .stage-count { font-size: 0.8rem; color: var(--text-2); font-family: var(--font-mono); }
+  .stage-header h2 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .stage-count {
+    font-size: 0.78rem;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+  }
 
   .check-item {
     border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 14px 16px;
     transition: background 120ms ease;
   }
   .check-item:last-child { border-bottom: none; }
-  .check-item.done { background: color-mix(in srgb, var(--ok-soft) 35%, var(--surface)); }
+  .check-item.done { background: color-mix(in srgb, var(--ok-soft) 28%, var(--surface)); }
   .check-item.hidden-item { display: none; }
 
   .check-row {
@@ -370,12 +536,12 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     cursor: pointer;
   }
   .check-title {
     font-weight: 600;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
   }
   .check-item.done .check-title {
     text-decoration: line-through;
@@ -383,27 +549,77 @@
   }
   .check-summary {
     margin: 4px 0 0;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--text-2);
   }
-  .check-meta {
+  .check-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 10px;
   }
   .check-detail {
     margin-top: 10px;
-    padding: 10px 12px;
+    padding: 12px 14px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     display: none;
   }
   .check-detail.open { display: block; }
-  .check-detail ol, .check-detail ul { margin: 4px 0; padding-left: 18px; }
+  .check-detail ol { margin: 0; padding-left: 18px; }
+  .check-detail li + li { margin-top: 4px; }
+
+  /* Section & Callouts */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 22px 0 12px;
+  }
+  .section-head:first-child { margin-top: 0; }
+  .section-head h2 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+  .section-sub { font-size: 0.82rem; color: var(--text-2); }
+
+  .callout {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .callout.info { background: var(--accent-soft); border-color: var(--accent-border); }
+  .callout.danger { background: var(--danger-soft); border-color: var(--danger-border); }
+  .callout-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+  .callout p, .callout ul { margin: 4px 0 0; font-size: 0.85rem; color: var(--text); }
+  .callout ul { padding-left: 18px; }
+  .callout li + li { margin-top: 4px; }
+
+  .pools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 0.84rem;
+  }
+  .pool-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .pool-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    transform: translateY(-2px);
+  }
 
   /* Tables */
   .table-wrap {
@@ -417,11 +633,11 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
-    min-width: 720px;
+    font-size: 0.84rem;
+    min-width: 680px;
   }
   th, td {
-    padding: 10px 12px;
+    padding: 11px 12px;
     text-align: left;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
@@ -435,17 +651,28 @@
   tr:last-child td { border-bottom: none; }
   .col-hl { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
 
-  /* Benefit cards */
-  .cat-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
+  /* Role cards */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
   }
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .role-card h3 { margin: 0 0 6px; font-size: 0.92rem; font-weight: 700; }
+  .role-card p { margin: 0; font-size: 0.83rem; color: var(--text-2); }
+
+  /* Benefit cards (Flattened) */
   .cards-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
   .benefit-card {
     background: var(--surface);
@@ -460,58 +687,111 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
     margin-bottom: 14px;
   }
-  .benefit-head h3 { margin: 0; font-size: 1.06rem; font-weight: 700; }
-  .benefit-sub { margin: 3px 0 0; font-size: 0.84rem; color: var(--text-2); }
+  .benefit-head-main { min-width: 0; flex: 1 1 280px; }
+  .benefit-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .benefit-head h3 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+  .benefit-sub { margin: 4px 0 0; font-size: 0.83rem; color: var(--text-2); }
+  .benefit-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
 
-  .benefit-cols {
+  .benefit-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px 22px;
   }
-  .b-block {
-    background: var(--surface-2);
+  .benefit-section h4 {
+    margin: 0 0 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+  .benefit-section ul, .benefit-section ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+  }
+  .benefit-section li + li { margin-top: 4px; }
+
+  .benefit-divider {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pitfall-strip {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--danger);
+    background: var(--danger-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.83rem;
+  }
+  .pitfall-strip h4 {
+    margin: 0 0 4px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--danger);
+  }
+  .pitfall-strip ul { margin: 0; padding-left: 18px; }
+  .pitfall-strip li + li { margin-top: 3px; }
+
+  /* Code & Prompts */
+  .inline-code-wrap {
+    margin-top: 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 12px 14px;
+    overflow: hidden;
   }
-  .b-block.full { grid-column: 1 / -1; }
-  .b-block.warn-block { background: var(--warn-soft); border-color: var(--warn-border); }
-  .b-block.danger-block { background: var(--danger-soft); border-color: var(--danger-border); }
-  .b-block h4 { margin: 0 0 6px; font-size: 0.88rem; font-weight: 700; }
-  .b-block p, .b-block ul, .b-block ol { margin: 4px 0 0; font-size: 0.85rem; color: var(--text); }
-  .b-block ul, .b-block ol { padding-left: 18px; }
-  .b-block li + li { margin-top: 4px; }
+  .inline-code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-2);
+  }
 
-  /* Code blocks */
   .code-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     overflow: hidden;
   }
   .code-card.hidden-item { display: none; }
   .code-head {
-    padding: 10px 14px;
+    padding: 12px 16px;
     background: var(--surface-2);
     border-bottom: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
   .code-head strong { font-size: 0.92rem; }
   .code-head .desc { font-size: 0.8rem; color: var(--text-2); margin-top: 2px; }
   pre {
     margin: 0;
-    padding: 13px 15px;
+    padding: 14px 16px;
     background: var(--code-bg);
     color: var(--code-fg);
     font-family: var(--font-mono);
@@ -522,23 +802,6 @@
     word-break: break-word;
   }
 
-  .inline-code-wrap {
-    margin-top: 10px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-  .inline-code-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 10px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: var(--text-2);
-  }
-
   /* Workflows */
   .workflow-card {
     background: var(--surface);
@@ -546,57 +809,48 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 18px 20px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .workflow-card.hidden-item { display: none; }
+  .workflow-card h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .workflow-desc { margin: 5px 0 0; font-size: 0.84rem; color: var(--text-2); }
+
   .flow-steps {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 10px;
-    margin: 12px 0;
+    gap: 8px;
+    margin: 14px 0 12px;
   }
   .flow-node {
-    flex: 1 1 170px;
+    flex: 1 1 160px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 10px 12px;
-    position: relative;
   }
   .flow-node .step-num {
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--accent);
-    text-transform: uppercase;
   }
-  .flow-node strong { display: block; font-size: 0.88rem; margin: 2px 0 4px; }
-  .flow-node p { margin: 0; font-size: 0.81rem; color: var(--text-2); }
+  .flow-node strong { display: block; font-size: 0.87rem; margin: 2px 0 4px; }
+  .flow-node p { margin: 0; font-size: 0.8rem; color: var(--text-2); }
   .flow-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--text-3);
-    font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.9rem;
+    padding: 0 2px;
   }
-
-  /* Sources grid */
-  .role-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
+  .workflow-tip {
+    padding: 9px 12px;
+    border-left: 3px solid var(--ok);
+    background: var(--ok-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.83rem;
   }
-  .role-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-  }
-  .role-card h4 { margin: 0 0 6px; font-size: 0.94rem; }
-  .role-card p { margin: 0; font-size: 0.84rem; color: var(--text-2); }
 
   .empty-state {
     display: none;
@@ -607,31 +861,44 @@
     border-radius: var(--radius);
     color: var(--text-2);
     margin: 16px 0;
+    font-size: 0.9rem;
   }
   .empty-state.visible { display: block; }
 
   .site-footer {
     border-top: 1px solid var(--border);
-    padding: 18px 20px 34px;
+    padding: 18px 20px 32px;
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-3);
   }
 
   @media (max-width: 768px) {
-    .header-inner { padding: 12px 14px 8px; }
+    .header-inner {
+      padding: 8px 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand { order: 1; }
+    .header-right { order: 2; }
+    .nav-tabs {
+      order: 3;
+      width: 100%;
+      padding-bottom: 2px;
+    }
     .container { padding: 16px 14px 48px; }
-    .benefit-cols, .role-grid { grid-template-columns: 1fr; }
-    .search-progress-wrap { justify-content: space-between; }
-    .search-box { max-width: none; }
+    .toolbar { gap: 10px; }
+    .search-box { max-width: none; flex-basis: 100%; }
+    .benefit-grid, .role-grid, .pools-grid { grid-template-columns: 1fr; }
     .flow-arrow { display: none; }
-    .btn, .pill, .tab-btn { min-height: 36px; }
+    .btn, .seg-btn, .chip, .tab-btn { min-height: 38px; }
+    .btn-sm { min-height: 36px; }
+    .progress-track { width: 100px; }
   }
 
   @media print {
-    .site-header .controls-bar, .site-header .nav-tabs, .header-actions, .cat-filter, .btn { display: none !important; }
-    .site-header { position: static; border-bottom: 1px solid #ccc; }
-    .tab-panel { display: block !important; page-break-after: auto; margin-bottom: 24px; }
+    .site-header, .toolbar, .checklist-toolbar, .cat-filter, .btn { display: none !important; }
+    .tab-panel { display: block !important; margin-bottom: 24px; }
     .check-detail { display: block !important; }
     body { background: #fff; color: #000; }
     .benefit-card, .stage-card, .workflow-card, .code-card, .table-wrap { box-shadow: none; break-inside: avoid; }
@@ -641,73 +908,56 @@
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <div class="header-top">
-      <div class="brand">
-        <h1>Google AI 订阅权益指南与检查清单</h1>
-        <p>严格整理自 17 条「主要来源帖」（2026-11-15 ～ 2026-12-05）· 含权益盘点、领取路径、操作步骤、命令提示词与避坑红线</p>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn" id="themeToggle" aria-label="切换深浅色主题">🌙 切换主题</button>
-        <button type="button" class="btn" id="printBtn">🖨️ 打印 / 存 PDF</button>
-      </div>
-    </div>
-
-    <div class="controls-bar">
-      <div class="tier-group" role="group" aria-label="按订阅档位筛选">
-        <span style="font-size:0.8rem;color:var(--text-2);font-weight:600;">档位：</span>
-        <button type="button" class="pill active" data-tier="all">全部档位</button>
-        <button type="button" class="pill" data-tier="pro">AI Pro</button>
-        <button type="button" class="pill" data-tier="ultra5">Ultra 5x</button>
-        <button type="button" class="pill" data-tier="ultra20">Ultra 20x</button>
-      </div>
-
-      <div class="search-progress-wrap">
-        <div class="search-box">
-          <input type="search" id="searchInput" placeholder="搜索权益、命令、提示词、作者..." aria-label="搜索内容" />
-          <button type="button" class="search-clear" id="searchClear" aria-label="清除搜索">✕</button>
-        </div>
-        <div class="progress-box">
-          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-          <span id="progressText">0 / 0 (0%)</span>
-          <button type="button" class="btn sm" id="resetChecklistBtn" title="重置清单勾选状态">重置</button>
-        </div>
-      </div>
+    <div class="brand">
+      <h1 class="brand-title">Google AI 权益领取指南</h1>
     </div>
 
     <nav class="nav-tabs" role="tablist" aria-label="主导航">
-      <button type="button" class="tab-btn active" role="tab" data-tab="checklist" aria-selected="true">1. 检查清单</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="overview" aria-selected="false">2. 权益总览</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="benefits" aria-selected="false">3. 分权益手册</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="workflows" aria-selected="false">4. 协同工作流</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="prompts" aria-selected="false">5. 命令与提示词</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="sources" aria-selected="false">6. 来源索引 (17)</button>
+      <button type="button" class="tab-btn active" role="tab" data-tab="checklist" aria-selected="true">领取清单</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="overview" aria-selected="false">权益总览</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="benefits" aria-selected="false">分项手册</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="workflows" aria-selected="false">协同工作流</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="prompts" aria-selected="false">命令与提示词</button>
     </nav>
+
+    <div class="header-right">
+      <button type="button" class="btn btn-icon" id="themeToggle" aria-label="切换深浅色主题" title="切换深浅色主题"></button>
+    </div>
   </div>
 </header>
 
 <main class="container">
-  <div class="callout warn" id="scopeBanner">
-    <div class="callout-title">⚠️ 范围与口径说明</div>
-    <ul>
-      <li>本页仅整理自你提供的 <strong>17 条主要来源帖</strong>（<code>[1]</code>–<code>[17]</code>），不包含改地区、SKU 重写、闲鱼代开、学生认证、反向代理等高风控/违规玩法，也不包含 Colab 直播推流、挖矿与 deepfake。</li>
-      <li><strong>重要口径差异（以你账号实际页面为准）</strong>：不同地区和时期的 Google One 福利页差异较大（例如 <code>[9]</code> 实测其 Ultra 5x 福利页仅含 6 项，不含 YouTube / Health / Home；<code>[1][2]</code> 记为 Ultra 含 6 人 YouTube Premium Family，而 <code>[10][11]</code> 记为个人完整版；Flow Music 额度 <code>[1]</code> 写 Pro 10,000 点，<code>[9]</code> 写 Ultra 两档均 30,000 点）。动手前先核对 <a href="https://one.google.com/benefits" target="_blank" rel="noopener">one.google.com/benefits</a>。</li>
-    </ul>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="按订阅档位筛选">
+      <button type="button" class="seg-btn active" data-tier="all" aria-pressed="true">全部</button>
+      <button type="button" class="seg-btn" data-tier="pro" aria-pressed="false">AI Pro</button>
+      <button type="button" class="seg-btn" data-tier="ultra5" aria-pressed="false">Ultra 5x</button>
+      <button type="button" class="seg-btn" data-tier="ultra20" aria-pressed="false">Ultra 20x</button>
+    </div>
+
+    <div class="search-box">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" placeholder="搜索权益、工具、命令或提示词..." aria-label="搜索内容" />
+      <button type="button" class="search-clear" id="searchClear" aria-label="清除搜索">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
   </div>
 
   <div class="empty-state" id="emptyState">
-    当前筛选或搜索条件下没有匹配条目。请清空搜索词或切换回「全部档位」。
+    当前筛选或搜索条件下没有匹配条目。请清空搜索词或切回「全部」档位。
   </div>
 
-  <!-- TAB 1: 检查清单 -->
+  <!-- TAB 1: 领取清单 -->
   <section id="tab-checklist" class="tab-panel active" role="tabpanel">
-    <div class="section-head">
-      <div>
-        <h2>可勾选执行检查清单（自动保存进度）</h2>
-        <div class="section-sub">按「开通即领与防扣费 → 核心工具链配置 → 按月巡检与防过期」三阶段依次打勾；点击「展开步骤」查看具体入口与操作细则。</div>
+    <div class="checklist-toolbar">
+      <div class="progress-wrap">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-label" id="progressText">已完成 0 / 0 (0%)</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn sm" id="expandAllBtn">展开全部步骤</button>
-        <button type="button" class="btn sm" id="collapseAllBtn">收起全部步骤</button>
+      <div class="checklist-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleAllStepsBtn" aria-expanded="false">展开全部步骤</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="resetChecklistBtn">重置</button>
       </div>
     </div>
 
@@ -717,13 +967,21 @@
   <!-- TAB 2: 权益总览 -->
   <section id="tab-overview" class="tab-panel" role="tabpanel">
     <div class="callout info">
-      <div class="callout-title">💡 核心底层认知：Google AI 订阅不是一张大额储值卡，而是「多套互不相通的独立额度池」</div>
-      <p>各入口额度单独结算、互不划转、到期按各自规则作废：<strong>① Gemini 网页/桌面 App（每 5 小时滚动刷新 + 周上限）</strong>、<strong>② Antigravity / <code>agy</code>（独立 5h + 周上限，内部分 Gemini 组与 Claude/GPT 组）</strong>、<strong>③ AI Studio 网页端（每日重置免费池，100万+上下文）</strong>、<strong>④ 月度 API / Cloud 赠金（12 个月滚存）</strong>、<strong>⑤ Colab 计算单元 CU（约 90 天滚存）</strong>、<strong>⑥ Google Flow 视频点（月度 + 每日 50 点）</strong>、<strong>⑦ Flow Music 音乐点</strong>、<strong>⑧ Chrome Auto browse 独立池</strong>。另外，5TB–30TB 云盘只存文件，不影响模型上下文长度。<code>[1][2][5][9][13][14]</code></p>
+      <div class="callout-title">核心认知：各工具之间是独立额度池，互不划转</div>
+      <p>同一订阅内包含多套单独结算的配额池（具体开放项以 <a href="https://one.google.com/benefits" target="_blank" rel="noopener">one.google.com/benefits</a> 账号页面为准），5TB–30TB 云盘容量仅存文件，不影响模型上下文长度：</p>
+      <div class="pools-grid">
+        <div class="pool-item"><span class="pool-dot"></span><span><strong>Gemini 网页 / App</strong>：5 小时滚动刷新 + 周上限</span></div>
+        <div class="pool-item"><span class="pool-dot"></span><span><strong>Antigravity / agy</strong>：独立 5h + 周上限（Gemini 与 Claude/GPT 分组）</span></div>
+        <div class="pool-item"><span class="pool-dot"></span><span><strong>AI Studio 网页端</strong>：每日重置免费池（100 万+ 上下文）</span></div>
+        <div class="pool-item"><span class="pool-dot"></span><span><strong>月度 API / Cloud 赠金</strong>：每月发放，12 个月滚动有效</span></div>
+        <div class="pool-item"><span class="pool-dot"></span><span><strong>Colab 计算单元 (CU)</strong>：约 90 天滚存，各卡费率不同</span></div>
+        <div class="pool-item"><span class="pool-dot"></span><span><strong>Google Flow / Flow Music</strong>：视频池与音乐池独立结算</span></div>
+      </div>
     </div>
 
     <div class="section-head">
-      <h2>各档位核心权益对照表（综合 17 篇来源帖实测口径）</h2>
-      <span class="section-sub">切换顶部「档位」筛选器可高亮对应列</span>
+      <h2>各档位核心权益对照表</h2>
+      <span class="section-sub">点击上方档位可高亮对应列</span>
     </div>
 
     <div class="table-wrap">
@@ -731,7 +989,6 @@
         <thead>
           <tr>
             <th>权益维度</th>
-            <th>AI Plus（部分帖提及）</th>
             <th data-tier-col="pro">AI Pro（$19.99/月 · 黑五 $99.99/年）</th>
             <th data-tier-col="ultra5">Ultra 5x（$99.99/月）</th>
             <th data-tier-col="ultra20">Ultra 20x（$199.99/月）</th>
@@ -739,64 +996,55 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Gemini 网页 / App &amp; Antigravity 配额</strong></td>
-            <td>基础提升</td>
-            <td data-tier-col="pro">Gemini 4x 免费版、100万上下文；解锁 Carbon / Deep Research；Antigravity 独立池</td>
+            <td><strong>Gemini / Antigravity 配额</strong></td>
+            <td data-tier-col="pro">Gemini 4x 免费版、100 万上下文；解锁 Carbon / Deep Research；Antigravity 独立池</td>
             <td data-tier-col="ultra5">Pro 的 5 倍；解锁 Gemini 4 Carbon / Deep Think / Spark / Live Translate 优先体验</td>
-            <td data-tier-col="ultra20">Pro 的 20 倍；全天候高频 <code>/swarm</code> 多 Agent 并发与长耗时任务</td>
+            <td data-tier-col="ultra20">Pro 的 20 倍；支持高频 <code>/swarm</code> 多 Agent 并发与长耗时任务</td>
           </tr>
           <tr>
-            <td><strong>AI Studio / Cloud 月度赠金</strong> <span class="src-tag">[1][4][9][17]</span></td>
-            <td>不可领</td>
+            <td><strong>AI Studio / Cloud 月度赠金</strong></td>
             <td data-tier-col="pro"><strong>$10 / 月</strong>（年 $120，12 个月有效，仅主号）</td>
             <td data-tier-col="ultra5"><strong>$40 / 月</strong>（年 $480，12 个月有效，仅主号）</td>
             <td data-tier-col="ultra20"><strong>$100 / 月</strong>（年 $1,200，12 个月有效，仅主号）</td>
           </tr>
           <tr>
-            <td><strong>Colab 云端 GPU 计算单元（CU）</strong> <span class="src-tag">[1][3][6][7]</span></td>
-            <td>50 CU / 月</td>
-            <td data-tier-col="pro"><strong>200 CU / 月</strong>（90天滚存约 600 上限）；开放 T4/L4/A100/G4，H100 锁定，同型双开报 412</td>
-            <td data-tier-col="ultra5"><strong>1,000 CU / 月</strong>（Colab Pro+）；全套卡含 H100、支持 24h 后台不断线与双开 L4</td>
-            <td data-tier-col="ultra20"><strong>2,000 CU / 月</strong>（Colab Pro+）；全套高阶卡、24h 后台运行、高并发</td>
+            <td><strong>Colab 云端 GPU 单元 (CU)</strong></td>
+            <td data-tier-col="pro"><strong>200 CU / 月</strong>（90 天滚存约 600 上限）；开放 T4/L4/A100/G4，H100 锁定，同型双开报 412</td>
+            <td data-tier-col="ultra5"><strong>1,000 CU / 月</strong>（Colab Pro+）；全套卡含 H100，支持 24h 后台运行与双开 L4</td>
+            <td data-tier-col="ultra20"><strong>2,000 CU / 月</strong>（Colab Pro+）；全套高阶卡、24h 后台运行与高并发</td>
           </tr>
           <tr>
-            <td><strong>Google Flow 视频/图像积分</strong> <span class="src-tag">[1][2][9][10][16]</span></td>
-            <td>200 点 / 月</td>
+            <td><strong>Google Flow 视频/图像</strong></td>
             <td data-tier-col="pro"><strong>1,000 点 / 月</strong> + 每日 50 点（当天清零优先扣）；最高 1080p（≤10s 免费超分）</td>
-            <td data-tier-col="ultra5"><strong>10,000 点 / 月</strong> + 每日刷新；解锁 <strong>4K 超分</strong> 与更高 Veo/Omni 配额</td>
-            <td data-tier-col="ultra20"><strong>25,000 点 / 月</strong> + 每日刷新；解锁 <strong>4K 超分</strong> 与量产级配额</td>
+            <td data-tier-col="ultra5"><strong>10,000 点 / 月</strong> + 每日刷新；解锁 <strong>4K 超分</strong>与更高 Veo/Omni 配额</td>
+            <td data-tier-col="ultra20"><strong>25,000 点 / 月</strong> + 每日刷新；解锁 <strong>4K 超分</strong>与量产级配额</td>
           </tr>
           <tr>
-            <td><strong>Flow Music 商用配乐池</strong> <span class="src-tag">[1][2][9]</span></td>
-            <td>—</td>
-            <td data-tier-col="pro"><strong>10,000 点 / 月</strong>（<code>[1]</code> 口径，独立于视频池，Lyria 3.5 自带商用授权）</td>
-            <td data-tier-col="ultra5"><strong>30,000 点 / 月</strong>（<code>[9]</code> 核实口径；<code>[1]</code> 写 10,000 档，以页面为准）</td>
-            <td data-tier-col="ultra20"><strong>30,000 点 / 月</strong>（<code>[9]</code> 核实，两档 Ultra 一致，无需为配乐升 20x）</td>
+            <td><strong>Flow Music 商用配乐池</strong></td>
+            <td data-tier-col="pro"><strong>10,000 点 / 月</strong>（独立于视频池，Lyria 3.5 自带商用授权）</td>
+            <td data-tier-col="ultra5"><strong>10,000–30,000 点 / 月</strong>（多数实测为 30,000 点，以账号页为准）</td>
+            <td data-tier-col="ultra20"><strong>30,000 点 / 月</strong>（两档 Ultra 配额一致）</td>
           </tr>
           <tr>
-            <td><strong>NotebookLM / Gemini Notebook</strong> <span class="src-tag">[1][2][9][15]</span></td>
-            <td>—</td>
+            <td><strong>NotebookLM / Notebook</strong></td>
             <td data-tier-col="pro">单本 <strong>300 来源</strong>（最多 500 本），4–5x 生成额度，无水印导出播客/幻灯片</td>
-            <td data-tier-col="ultra5">20TB 档实测单本 <strong>500 来源</strong>（<code>[9]</code>），顶配并发与生成配额</td>
-            <td data-tier-col="ultra20">30TB 档单本 <strong>600 来源</strong>（<code>[9]</code>），顶配并发与生成配额</td>
+            <td data-tier-col="ultra5">20TB 档单本 <strong>500 来源</strong>，高并发生成配额</td>
+            <td data-tier-col="ultra20">30TB 档单本 <strong>600 来源</strong>，高并发生成配额</td>
           </tr>
           <tr>
-            <td><strong>Google One 云存储 &amp; 家庭共享</strong> <span class="src-tag">[1][2][10]</span></td>
-            <td>较低档位</td>
-            <td data-tier-col="pro"><strong>5 TB</strong>（部分旧/特定配置 2TB 或 10TB），支持 1+5 家庭共享（AI/开发者权益仅主号）</td>
-            <td data-tier-col="ultra5"><strong>20 TB</strong>，支持 1+5 家庭共享（隐私隔离）</td>
-            <td data-tier-col="ultra20"><strong>30 TB</strong>，支持 1+5 家庭共享（隐私隔离）</td>
+            <td><strong>Google One 存储 &amp; 共享</strong></td>
+            <td data-tier-col="pro"><strong>5 TB</strong>（部分配置 2TB/10TB），支持 1+5 家庭共享（AI 与开发者权益仅主号）</td>
+            <td data-tier-col="ultra5"><strong>20 TB</strong>，支持 1+5 家庭共享（成员间隐私隔离）</td>
+            <td data-tier-col="ultra20"><strong>30 TB</strong>，支持 1+5 家庭共享（成员间隐私隔离）</td>
           </tr>
           <tr>
-            <td><strong>YouTube Premium / 生活 / 硬件</strong> <span class="src-tag">[1][2][9][10][11]</span></td>
-            <td>—</td>
-            <td data-tier-col="pro">主号 <strong>YouTube Premium Lite</strong>（正式期生效，不含 Music/Shorts）；Health / Home / Store 10% 返现（强看地区）</td>
-            <td data-tier-col="ultra5" colspan="2">完整版 <strong>YouTube Premium</strong>（<code>[1][2]</code> 为 6 人 Family 版；<code>[10][11]</code> 为个人完整版，含 Music；<code>[9]</code> 实测特定地区福利页未列此项）+ Health / Home / Store 10% + Cloud 徽章 / NVIDIA 开发者资格</td>
+            <td><strong>YouTube / 生活 / 硬件</strong></td>
+            <td data-tier-col="pro">主号 <strong>YouTube Premium Lite</strong>（正式期生效，不含 Music/Shorts）；Health / Home / Store 10% 返现（视地区）</td>
+            <td data-tier-col="ultra5" colspan="2">完整版 <strong>YouTube Premium</strong>（视地区为 6 人 Family、个人完整版或暂未开放）+ Health / Home / Store 10% 返现 + Cloud 徽章 / NVIDIA 开发者资格</td>
           </tr>
           <tr>
-            <td><strong>Genie 4 / Auto browse / Tasks</strong> <span class="src-tag">[1][2][8][12]</span></td>
-            <td>基础侧栏</td>
-            <td data-tier-col="pro">Tasks（2核8G远程机）、Scheduled、Auto browse、Workspace AI（不含 Genie 4）</td>
+            <td><strong>Genie 4 / Auto browse / Tasks</strong></td>
+            <td data-tier-col="pro">Tasks（2 核 8G 远程机）、Scheduled、Auto browse、Workspace AI（不含 Genie 4）</td>
             <td data-tier-col="ultra5" colspan="2">含 <strong>Project Genie (Genie 4)</strong> 世界模型、Project Mariner / 高配额 Auto browse、高并发 Tasks</td>
           </tr>
         </tbody>
@@ -804,56 +1052,48 @@
     </div>
 
     <div class="section-head">
-      <h2>按角色优先级建议（先领最回本的两项）</h2>
-      <span class="section-sub">来源：<code>[1][2][9]</code></span>
+      <h2>按使用场景优先领取</h2>
     </div>
     <div class="role-grid">
       <div class="role-card">
-        <h4>🎬 视频 / 自媒体创作者</h4>
-        <p>① 先去 <code>flowmusic.app</code> 登录激活独立商用配乐池；② 跑通 <strong>Flow</strong>（先 360p 试、Ultra 直接用 4K）+ <strong>Colab</strong>（200/1000/2000 CU 挂载 Drive 跑非 Flow 素材超分、补帧、ComfyUI MiniMax H3）。</p>
+        <h3>视频 / 自媒体创作者</h3>
+        <p>先在 <code>flowmusic.app</code> 登录激活独立商用配乐池；再跑通 <strong>Flow</strong>（360p 试动作，Ultra 可出 4K）+ <strong>Colab</strong> 挂载 Drive 跑超分、补帧与 ComfyUI。</p>
       </div>
       <div class="role-card">
-        <h4>💻 独立开发者 / Agent 重度玩家</h4>
-        <p>① 去 AI Studio / Developer Program 领走每月 <strong>$10/$40/$100 API 赠金</strong>并设预算上限；② 装好 <code>agy</code> + <code>google-colab-cli</code> + <code>gws</code>，开启 Orchestrator 规划/执行分流与 Drive 共享内存总线。</p>
+        <h3>独立开发者 / Agent 重度玩家</h3>
+        <p>在 AI Studio / Developer Program 领走每月 <strong>$10/$40/$100 API 赠金</strong>并设预算上限；配置 <code>agy</code> + <code>google-colab-cli</code> + <code>gws</code> 与 Drive 共享内存总线。</p>
       </div>
       <div class="role-card">
-        <h4>📚 调研 / 写作 / 学习党</h4>
-        <p>死磕 <strong>Deep Research / Tasks → Google Docs → Gemini Notebook（300–600 源长文蒸馏 + 无水印双人播客）</strong> 闭环，再配 Scheduled Actions 每日 7:30 晨间简报。</p>
+        <h3>调研 / 写作 / 学习</h3>
+        <p>用 <strong>Deep Research / Tasks → Google Docs → NotebookLM（300–600 源）</strong> 抽取带引用事实并出播客，配合 Scheduled Actions 每日 7:30 晨间简报。</p>
       </div>
       <div class="role-card">
-        <h4>🏠 家庭与日常办公效率党</h4>
-        <p>① 去 Google One 设置页手动开启 <strong>5TB/20TB/30TB 1+5 家庭共享</strong>（Ultra 核对是否含 6 人 YouTube Family）；② 打通 Chrome Gemini Connected Apps 开关，用 Meet 24h 会议、Calendar 多预约页平替第三方 SaaS。</p>
+        <h3>家庭与日常办公</h3>
+        <p>在 Google One 设置页手动开启 <strong>1+5 家庭共享</strong>；打开 Chrome Connected Apps 开关，用 Meet 24h 会议与 Calendar 多预约页替代付费工具。</p>
       </div>
     </div>
 
     <div class="callout danger">
-      <div class="callout-title">🚫 已停用 / 退场 / 旧口径提醒（别再踩空）</div>
+      <div class="callout-title">已停用与旧口径提醒</div>
       <ul>
-        <li><strong>Whisk 已停用</strong>：原图像混搭能力已并入 <strong>Google Flow</strong>。<code>[2][9]</code></li>
-        <li><strong>Jules 即将关停</strong>：已转只读并计划年底停止服务，已整合或迁移至 Antigravity 云端代理体系，别再当作独立长期权益。<code>[2][9]</code></li>
-        <li><strong>Firebase Studio 已关闭新用户注册</strong>：将于 2027-03-22 下线，原型开发请改用 <strong>AI Studio Build</strong>，专业项目迁移至 <strong>Antigravity</strong>。<code>[1]</code></li>
-        <li><strong>旧价与旧口径</strong>：$249.99/月为早期统一定价旧价，现分为 Ultra 5x（$99.99/月）与 Ultra 20x（$199.99/月）；“Ultra 统一送 $100/月赠金”也是拆档前的旧说法。<code>[9]</code></li>
+        <li><strong>Whisk 已停用</strong>：原图像混搭能力已并入 <strong>Google Flow</strong>。</li>
+        <li><strong>Jules 即将关停</strong>：已转只读并计划停止服务，已迁移至 Antigravity 云端代理体系。</li>
+        <li><strong>Firebase Studio 已关闭新用户注册</strong>：将于 2027-03-22 下线，原型开发改用 <strong>AI Studio Build</strong>，正式项目迁至 <strong>Antigravity</strong>。</li>
+        <li><strong>旧价与旧口径</strong>：$249.99/月为早期统一定价旧价，现拆分为 Ultra 5x（$99.99/月）与 Ultra 20x（$199.99/月），赠金也分别对应 $40/月与 $100/月。</li>
       </ul>
     </div>
   </section>
 
-  <!-- TAB 3: 分权益手册 -->
+  <!-- TAB 3: 分项手册 -->
   <section id="tab-benefits" class="tab-panel" role="tabpanel">
-    <div class="section-head">
-      <div>
-        <h2>11 大订阅权益实操手册</h2>
-        <div class="section-sub">每项均严格对照来源帖拆解：权益额度 → 领取路径 → 实操玩法 → 避坑红线。</div>
-      </div>
-    </div>
-
     <div class="cat-filter" role="group" aria-label="按权益分类筛选">
-      <button type="button" class="pill active" data-cat="all">全部 (11)</button>
-      <button type="button" class="pill" data-cat="api">API 赠金与 AI Studio</button>
-      <button type="button" class="pill" data-cat="compute">Colab 云算力</button>
-      <button type="button" class="pill" data-cat="media">Flow 视频/音乐 &amp; Genie 4</button>
-      <button type="button" class="pill" data-cat="agent">多池协同 / CLI / Tasks / Chrome</button>
-      <button type="button" class="pill" data-cat="office">Notebook / Workspace</button>
-      <button type="button" class="pill" data-cat="life">存储 / 家庭共享 / 生活硬件</button>
+      <button type="button" class="chip active" data-cat="all" aria-pressed="true">全部</button>
+      <button type="button" class="chip" data-cat="api" aria-pressed="false">API / AI Studio</button>
+      <button type="button" class="chip" data-cat="compute" aria-pressed="false">Colab 算力</button>
+      <button type="button" class="chip" data-cat="media" aria-pressed="false">Flow / Genie</button>
+      <button type="button" class="chip" data-cat="agent" aria-pressed="false">多池与 Agent</button>
+      <button type="button" class="chip" data-cat="office" aria-pressed="false">办公与笔记</button>
+      <button type="button" class="chip" data-cat="life" aria-pressed="false">存储与生活</button>
     </div>
 
     <div class="cards-grid" id="benefitsContainer"></div>
@@ -862,10 +1102,8 @@
   <!-- TAB 4: 协同工作流 -->
   <section id="tab-workflows" class="tab-panel" role="tabpanel">
     <div class="section-head">
-      <div>
-        <h2>5 套跨工具生态协同工作流</h2>
-        <div class="section-sub">把互不相通的独立池用 Google Drive、CLI 和浏览器侧栏串成闭环，避免单一配额过早耗尽。</div>
-      </div>
+      <h2>5 套跨工具协同工作流</h2>
+      <span class="section-sub">利用 Google Drive、CLI 和浏览器侧栏串联各独立池，避免单一配额过早见底</span>
     </div>
     <div id="workflowsContainer"></div>
   </section>
@@ -873,20 +1111,18 @@
   <!-- TAB 5: 命令与提示词 -->
   <section id="tab-prompts" class="tab-panel" role="tabpanel">
     <div class="section-head">
-      <div>
-        <h2>实操命令、选卡费率与可复制提示词库</h2>
-        <div class="section-sub">全部提取自 17 篇来源帖实测正文；点击右上角按钮即可一键复制。</div>
-      </div>
+      <h2>Colab 显卡选卡参考</h2>
+      <span class="section-sub">各机型实测费率会随负载浮动，运行结束务必执行 <code>colab stop</code></span>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Colab 显卡型号</th>
+            <th>显卡型号</th>
             <th>显存 / 定位</th>
-            <th>实测费率参考（浮动）</th>
-            <th>适用任务与实测结论</th>
+            <th>参考费率（浮动）</th>
+            <th>适用任务与选卡建议</th>
           </tr>
         </thead>
         <tbody>
@@ -894,99 +1130,85 @@
             <td><strong>Tesla T4</strong></td>
             <td>15–16 GB</td>
             <td>约 1.20–1.24 CU/hr</td>
-            <td>几乎秒出，适合保底抢卡、<code>faster-whisper</code> 批量字幕（10x 速）、轻量超分与冒烟探针；Blender 渲染比 L4 慢 5.7 倍，总费用反贵 3 倍。<code>[3][6][7]</code></td>
+            <td>几乎秒出，适合保底抢卡、<code>faster-whisper</code> 批量字幕（10x 速）、轻量超分与冒烟探针；Blender 渲染比 L4 慢 5.7 倍，总费用反贵 3 倍。</td>
           </tr>
           <tr>
-            <td><strong>NVIDIA L4</strong>（主力推荐）</td>
+            <td><strong>NVIDIA L4</strong>（主力）</td>
             <td>22.5–24 GB · Ada RT Core</td>
             <td>约 1.94–2.33 CU/hr</td>
-            <td>Pro/Ultra 性价主力：ComfyUI MiniMax H3（~1.6–2.2 CU/条）、Blender 光追（比 A100 省 4.7 倍）、FlashVSR+ 2K 超分、Z-Image-Turbo、MinerU、混元 3D。<code>[1][3][6][7]</code></td>
+            <td>Pro/Ultra 性价主力：ComfyUI MiniMax H3（~1.6–2.2 CU/条）、Blender 光追（比 A100 省 4.7 倍）、FlashVSR+ 2K 超分、Z-Image-Turbo、MinerU、混元 3D。</td>
           </tr>
           <tr>
             <td><strong>NVIDIA A100</strong></td>
             <td>40 GB / SXM4-80GB</td>
             <td>约 8.16–10.99 CU/hr</td>
-            <td>无硬件光追核心，<strong>别拿来跑 Blender/超分</strong>；专留给吃满 80GB 显存的多参考图 AI 视频生成（如 11 段连续出片峰值 80.78GB 零 OOM）。<code>[3][6][7]</code></td>
+            <td>无硬件光追核心，<strong>不适合跑 Blender/超分</strong>；专留给吃满 80GB 显存的多参考图 AI 视频生成（如 11 段连续出片峰值 80.78GB 零 OOM）。</td>
           </tr>
           <tr>
             <td><strong>NVIDIA G4</strong></td>
             <td>96 GB（RTX PRO 6000 Blackwell）</td>
             <td>约 10 CU/hr</td>
-            <td>96GB 巨型显存，可拉起 321B 开源大模型转发为本机 API 接口（~102 token/s），Pro 200 CU 约跑 20h，缺货较常见需错峰脚本。<code>[3][6]</code></td>
+            <td>96GB 大显存，可拉起 321B 开源大模型转发为本机 API 接口（~102 token/s），Pro 200 CU 约跑 20h，缺货较常见需错峰脚本。</td>
           </tr>
           <tr>
             <td><strong>NVIDIA H100</strong></td>
             <td>旗舰级</td>
             <td>高费率（Ultra 专属）</td>
-            <td>Pro 账号直接锁定不可用（4 秒报无资格），Ultra 放开全套硬件配额。<code>[1][3][6]</code></td>
+            <td>Pro 账号直接锁定不可用（4 秒报无资格），Ultra 放开全套硬件配额。</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <div class="section-head">
+      <h2>常用命令与提示词模板</h2>
+      <span class="section-sub">点击卡片右上角即可复制</span>
+    </div>
     <div id="promptsContainer"></div>
-  </section>
-
-  <!-- TAB 6: 来源索引 -->
-  <section id="tab-sources" class="tab-panel" role="tabpanel">
-    <div class="callout info">
-      <div class="callout-title">📚 来源边界声明</div>
-      <p>本页面所有额度数字、工具名称、CLI 命令、提示词模板与踩坑结论，均严格归纳自下面列出的 <strong>17 条主要来源帖</strong>（时间跨度 2026-11-15 至 2026-12-05）。作者个人体感与实测消耗受地区、账号周期与产品更新影响，操作前请对照账号内实际显示页面。</p>
-    </div>
-
-    <div class="table-wrap">
-      <table id="sourcesTable">
-        <thead>
-          <tr>
-            <th>编号</th>
-            <th>作者 / 账号</th>
-            <th>发布日期</th>
-            <th>来源帖标题与核心归纳贡献</th>
-            <th>原帖链接</th>
-          </tr>
-        </thead>
-        <tbody id="sourcesTbody"></tbody>
-      </table>
-    </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  整理基准：17 条 X 主要来源帖（2026-11-15 ～ 2026-12-05）· 纯本地静态单文件，检查清单勾选进度与主题偏好自动保存在浏览器 localStorage 中。
+  纯静态本地单页 · 清单勾选进度与深浅色主题自动保存在浏览器本地
 </footer>
 
 <script>
 (function () {
   "use strict";
 
+  const ICON_EXT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+  const ICON_CHEVRON = '<svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const ICON_COPY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  const ICON_CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const ICON_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  const ICON_MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
   const CHECKLIST_STAGES = [
     {
       id: "stage-1",
-      title: "阶段一：开通当天必领与防扣费设置（10 分钟止损）",
+      title: "阶段一：开通当天必领与防扣费设置（约 10 分钟）",
       items: [
         {
           id: "chk-benefits-audit",
           title: "核对当前账号地区的全量生活与硬件福利页",
-          summary: "不同国家/地区、试用期 vs 正式期开放的权益差异极大，先看自己号到底亮了哪几项。",
+          summary: "不同国家/地区、试用期与正式期开放的权益差异较大，先确认账号已亮起的项目。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 9, 10],
           link: { label: "打开 Google One 福利页", url: "https://one.google.com/benefits" },
           steps: [
             "使用开通会员的主 Gmail 账号登录 one.google.com/benefits。",
-            "逐项激活已亮起的权益：YouTube Premium（Pro 为 Lite、Ultra 视地区为完整版/Family）、Google Health Premium、Google Home Premium、Google Store 10% 返现。",
-            "注意：免费试用期通常不触发 10% 硬件返现，部分地区福利页仅包含 6 项核心 AI 权益。"
+            "逐项激活已亮起的权益：YouTube Premium（Pro 为 Lite、Ultra 视地区为完整版或 Family）、Google Health Premium、Google Home Premium、Google Store 10% 返现。",
+            "注意：免费试用期通常不触发 10% 硬件返现，部分地区福利页仅包含核心 6 项 AI 权益。"
           ]
         },
         {
           id: "chk-api-credits",
           title: "领取每月 $10 / $40 / $100 API 赠金并开启自动应用",
-          summary: "不主动点领取和绑定结算账号不会到账；每笔有效期 12 个月可滚存，仅限主账号。",
+          summary: "不主动领取并绑定结算账号不会到账；每笔有效期 12 个月可滚存，仅限主账号。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 4, 9, 10, 17],
-          link: { label: "打开 AI Studio / Developer Benefits", url: "https://me.developers.google.com/benefits" },
+          link: { label: "打开 Developer Benefits", url: "https://me.developers.google.com/benefits" },
           steps: [
             "打开 aistudio.google.com（左下角 Claim free API credits）或 me.developers.google.com/benefits（加入计划 → 福利 → 高级）。",
-            "创建或选择 Google Cloud Billing 结算账号；新开 Prepay 预付费账号通常需先预充至少 $5 保持正余额激活（自付余额归零会暂停服务，优先扣赠金）。",
+            "创建或选择 Google Cloud Billing 结算账号；新开 Prepay 预付费账号通常需先预充至少 $5 保持正余额激活（自付余额归零会暂停服务，调用时优先扣赠金）。",
             "点「应用 / Redeem and Continue」，务必勾选「始终使用此结算账号 / Auto-apply future credits」。",
             "在 aistudio.google.com/api-keys 为项目点击「设置结算信息」绑定该账号，随后复制 Key 存入本机 .env（勿公开）。"
           ]
@@ -994,22 +1216,20 @@
         {
           id: "chk-billing-cap",
           title: "在 Google Cloud 后台锁死预算上限并关闭 Auto-reload",
-          summary: "防止脚本死循环或重度调视频 API 把赠金打穿后反扣信用卡。",
+          summary: "防止脚本死循环或重度调用视频 API 把赠金耗尽后反扣信用卡。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 4, 9],
-          link: { label: "打开 Google Cloud Billing", url: "https://console.cloud.google.com/billing" },
+          link: { label: "打开 Cloud Billing", url: "https://console.cloud.google.com/billing" },
           steps: [
             "进入 Google Cloud 结算（Billing）→ 赠金页，确认已出现 Google Developer Program benefit 且状态为「可用」。",
             "在 Billing 设置中关闭「Auto-reload（自动充值）」。",
-            "在 Budgets & alerts 设置月度预算阈值告警或支出上限；每次调视频 API 记得先报预估费用再执行。"
+            "在 Budgets & alerts 设置月度预算阈值告警或支出上限；每次调视频 API 前先预估费用。"
           ]
         },
         {
           id: "chk-family-share",
           title: "手动开启 5TB / 20TB / 30TB Google One 1+5 家庭共享",
-          summary: "云盘容量和家庭权益不会自动共享，必须管理员手动打开，最多拉 5 名家人（共 6 人）。",
+          summary: "云盘容量和家庭权益不会自动共享，必须管理员手动打开，最多邀请 5 名家人（共 6 人）。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 10, 11],
           link: { label: "打开 Google One 设置", url: "https://one.google.com/settings" },
           steps: [
             "主账号进入 one.google.com/settings，展开「管理家庭设置」。",
@@ -1019,11 +1239,10 @@
         },
         {
           id: "chk-flow-music",
-          title: "单独登录激活 Flow Music Plus（10,000 / 30,000 独立音乐积分）",
+          title: "单独登录激活 Flow Music Plus（10,000–30,000 独立音乐积分）",
           summary: "与 Flow 视频积分完全分开结算，基于 Lyria 3 Pro / 3.5，自带商用授权。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 9],
-          link: { label: "打开 flowmusic.app", url: "https://flowmusic.app" },
+          link: { label: "打开 Flow Music", url: "https://flowmusic.app" },
           steps: [
             "打开 flowmusic.app（或 flowmusic.google），点击右上角 Log in。",
             "使用已开通 Pro / Ultra 的主账号登录，确认页面激活 Flow Music Plus 及当月独立积分池。",
@@ -1033,10 +1252,9 @@
         {
           id: "chk-connectors",
           title: "打通 Chrome Gemini 侧栏底层开关（Connected Apps）",
-          summary: "不授权关联应用，浏览器侧栏只能看当前页，无法联动 Gmail / Drive / YouTube / 相册。",
+          summary: "未授权关联应用时，浏览器侧栏只能看当前页，无法联动 Gmail / Drive / YouTube / 相册。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1],
-          link: { label: "打开 Connected Apps 设置", url: "https://gemini.google.com/customize/connectors" },
+          link: { label: "打开 Connected Apps", url: "https://gemini.google.com/customize/connectors" },
           steps: [
             "在已登录正式版 Chrome 中打开 gemini.google.com/customize/connectors（无痕模式不可用）。",
             "依次点击 Google Workspace、搜索服务、YouTube 与 Google 相册右侧的「+」完成授权。",
@@ -1048,104 +1266,96 @@
           title: "打开 Gemini Tasks 远程 2 核 8G 云电脑联网开关",
           summary: "Pro 起自带 2 核 8G Debian 12 美国出口云电脑，可跑脚本、测代码及并行调研写 Docs。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 12],
-          link: { label: "打开 Gemini 网页版", url: "https://gemini.google.com/" },
+          link: { label: "打开 Gemini 设置", url: "https://gemini.google.com/" },
           steps: [
             "主账号登录 gemini.google.com，点击左下角「设置」→「Task settings」。",
             "找到「Network access for remote computer」并开启联网权限。",
-            "回到对话页将模式切换为 Task，即可直接让它执行 Linux 命令或并行多子智能体调研落盘 Google Docs。"
+            "回到对话页将模式切换为 Task，即可让它执行 Linux 命令或并行多子智能体调研并写入 Google Docs。"
           ]
         }
       ]
     },
     {
       id: "stage-2",
-      title: "阶段二：核心开发与创作工具链配置（把独立池接起来）",
+      title: "阶段二：核心开发与创作工具链配置",
       items: [
         {
           id: "chk-colab-cli",
           title: "确认 Colab 算力到账并安装 google-colab-cli",
-          summary: "Pro 200 / Ultra 1,000–2,000 CU/月；用官方 CLI 让 Agent 自动借卡、跑活、关机，比手动点网页快几十倍。",
+          summary: "Pro 200 / Ultra 1,000–2,000 CU/月；用官方 CLI 让 Agent 自动借卡、跑任务与关机。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 3, 6, 7, 16],
-          link: { label: "打开 Colab / CLI 仓库", url: "https://colab.research.google.com/" },
+          link: { label: "打开 Google Colab", url: "https://colab.research.google.com/" },
           steps: [
             "网页端登录 colab.research.google.com，右上角连接箭头 → View resources 核对 CU 余额。",
             "本地终端安装：uv tool install google-colab-cli（Python 3.12+；也可用 venv + pip）。",
-            "运行 colab usage 完成 OAuth 授权：务必「全选」drive.file、Colab 资源、Google Cloud 数据与邮箱 3 个权限防 401。",
+            "运行 colab usage 完成 OAuth 授权：务必「全选」drive.file、Colab 资源、Google Cloud 数据与邮箱权限防止 401 报错。",
             "先用 T4 跑一次 10 秒 check_gpu.py（colab run --gpu T4 check_gpu.py），再配合 colab sessions 确认已自动释放。"
           ]
         },
         {
           id: "chk-colab-safety",
-          title: "配置 Colab 花钱规则、超时参数与本机后台防忘关保险丝",
-          summary: "Colab 只要挂着卡发呆就按小时扣单元，且扣费有 10–30 分钟延迟。",
+          title: "配置 Colab 花钱规则、超时参数与后台停机保险丝",
+          summary: "Colab 只要挂着卡发呆就会按小时扣单元，且扣费有 10–30 分钟延迟。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [3, 6, 7],
           steps: [
             "将 7 条 Colab 花钱规则写入 Agent 规则文件（先查 usage、A100/G4/H100 先确认、独立 --config、先 2 秒试跑、禁买单元）。",
             ">30 分钟重任务禁用长连接干等：远端用 subprocess.Popen(..., start_new_session=True) 后台跑并写 DONE/FAILED 标记，本地每 30–45s 短轮询 + try/finally 兜底 colab stop。",
             "本机用 nohup 挂一个定时停机保险丝脚本，防止 Agent 断线或电脑休眠后空转烧卡。",
-            "注意红线：严禁短时间狂刷抢卡（曾有 30 分钟刷 200+ 次封号记录），抢卡脚本需加 30s 间隔与错峰（北京时间 6–11 点 / 14–20 点）。"
+            "注意红线：严禁短时间高频抢卡（高密度轮询易触发风控封号），抢卡脚本需加 30s 间隔并错峰（北京时间 6–11 点 / 14–20 点）。"
           ]
         },
         {
           id: "chk-agy-orchestrator",
           title: "配置 Antigravity CLI (agy) 与 Orchestrator 规划/执行分流",
-          summary: "与 Gemini App、AI Studio 分属不同独立池，合理分流可将配额拉长数倍。",
+          summary: "与 Gemini App、AI Studio 分属不同独立池，合理分流可显著拉长可用配额。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 5, 9, 13, 14],
           steps: [
             "终端输入 agy 进入交互界面（配置在 ~/.gemini/antigravity-cli/settings.json），用 /usage 核对 Gemini 组与 Claude/GPT 组额度，用 agy models 核对可用模型。",
             "在桌面端 Settings > Models > Orchestrator Settings 打开分流：强模型负责拆需求与架构，快省模型负责写代码执行。",
-            "养成 3 个省配额习惯：全局规则缩到一屏内；重型规范按需走 /skills；长任务阶段落盘交接或用 /compact 收口。"
+            "保持 3 个省配额习惯：全局规则缩到一屏内；重型规范按需走 /skills；长任务阶段落盘交接或用 /compact 收口。"
           ]
         },
         {
           id: "chk-drive-bus",
           title: "打通 Google Drive「共享内存总线」与 gws CLI",
-          summary: "让 AI Studio / Gemini App 担纲研究与审片，Antigravity 接手改代码，零复制粘贴。",
+          summary: "让 AI Studio / Gemini App 负责研究与审片，Antigravity 接手改代码，减少复制粘贴。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [5, 13, 14, 16],
-          link: { label: "googleworkspace/cli (gws)", url: "https://github.com/googleworkspace/cli" },
+          link: { label: "查看 gws CLI 仓库", url: "https://github.com/googleworkspace/cli" },
           steps: [
             "将代码仓、架构规则与工作进度目录双向同步至 Google Drive（Mac 也可配合 Gemini 桌面端 Work 模式直操本地文件）。",
-            "需要大量检索/读百页文档/逐秒审片时丢给 AI Studio 每日池或 Gemini App；产出的方案落盘 Drive 后由本地 Antigravity 接手实现并交叉 Review。",
+            "需要大量检索、读百页文档或逐秒审片时交给 AI Studio 每日池或 Gemini App；产出的方案落盘 Drive 后由本地 Antigravity 接手实现并交叉 Review。",
             "大文件读写与 Workspace 自动化可接入官方 gws CLI，注意避免两边同时写同一文件（Gemini App 无法删除文件）。"
           ]
         },
         {
           id: "chk-notebook-extensions",
-          title: "配置 Gemini Notebook (NotebookLM) 批量抓取插件与首本知识库",
-          summary: "单本支持 300–600 来源，配合抓取扩展 3 分钟灌满一手研报与 YouTube 播单。",
+          title: "配置 NotebookLM 批量抓取插件与首本知识库",
+          summary: "单本支持 300–600 来源，配合抓取扩展 3 分钟导入一手研报与 YouTube 播单。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 9],
-          link: { label: "打开 Gemini Notebook", url: "https://notebooklm.google.com/" },
+          link: { label: "打开 NotebookLM", url: "https://notebooklm.google.com/" },
           steps: [
-            "Chrome 安装 NotebookLM Web Importer、YouTube to NotebookLM 或 NotebookLM Tools/WebSync。",
+            "Chrome 安装 NotebookLM Web Importer、YouTube to NotebookLM 或 NotebookLM Tools / WebSync。",
             "用 Deep Research 或 Fast Research 收集一手研报、PDF 与有字幕的视频，一次性导入同一笔记本（建议 20–80 个高信噪比来源）。",
-            "用「事实抽提 + 长文骨架」提示词抽带精确引用的证据表，并在 Studio 生成双人音频播客或演讲幻灯片。"
+            "用「事实抽提 + 长文骨架」提示词抽取带精确引用的证据表，并在 Studio 生成双人音频播客或演讲幻灯片。"
           ]
         },
         {
           id: "chk-flow-pipeline",
-          title: "跑通 Google Flow Ingredients 锁角 + Scenebuilder 连续出片",
-          summary: "切忌直接文字裸抽视频；先用不扣点的 Nano Banana 2 锁好标准脸，再低清试动作后升清。",
+          title: "跑通 Google Flow Ingredients 锁角与 Scenebuilder 连续出片",
+          summary: "切忌直接文字裸抽视频；先用不扣点的 Nano Banana 2 锁好标准脸，低清试动作后再升清。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 4, 8, 9],
           link: { label: "打开 Google Flow", url: "https://flow.google.com/" },
           steps: [
             "用 Flow 内置 Nano Banana 2 生成角色正/侧/全身定妆图存入 Ingredients（每次改场景都从初始标准脸重新上传，勿叠改）。",
-            "先用 360p 测试镜头动作与节奏（每次生成前看系统报出的扣点数再确认；留意底部时长是否为 15 秒，勿误选纯图）。",
-            "同场景续接用 Extend、切场景用 Jump To 或尾帧保存快照放进开始帧；真人视频防静默退审可先本地用 Depth-Anything-V2 转深度灰模；满意后再点 1080p（≤10s 免费）或 Ultra 4K。"
+            "先用 360p 测试镜头动作与节奏（每次生成前确认系统显示的扣点数，并留意底部时长是否为 15 秒，勿误选纯图）。",
+            "同场景续接用 Extend、切场景用 Jump To 或尾帧保存快照贴到下段开始帧；真人视频防退审可先本地用 Depth-Anything-V2 转深度灰模；满意后再点 1080p（≤10s 免费）或 Ultra 4K。"
           ]
         },
         {
           id: "chk-workspace-replace",
-          title: "配置 Scheduled Actions 晨间简报并启用 Meet / Calendar 替代付费 SaaS",
-          summary: "用内置 Workspace 权益平替 Zoom 付费版与 Calendly。",
+          title: "配置 Scheduled Actions 晨间简报并启用 Meet / Calendar",
+          summary: "用内置 Workspace 权益替代付费会议与预约工具。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2],
           steps: [
             "打开 gemini.google.com 左侧 Scheduled，配置每日 7:30 扫过去 24h Gmail 未读与当日 Calendar 日程的晨间简报。",
             "长会议切回 Google Meet（解锁 24 小时多人会议、云录屏存 Drive、Take notes for me 自动纪要与实时翻译字幕）。",
@@ -1156,47 +1366,43 @@
     },
     {
       id: "stage-3",
-      title: "阶段三：每月例行巡检与防过期习惯",
+      title: "阶段三：每月例行巡检与防过期",
       items: [
         {
           id: "chk-monthly-billing",
           title: "每月核对 Cloud 赠金到账与 AI Studio 账单绑定状态",
           summary: "确认当月 $10 / $40 / $100 赠金已自动应用，且 Prepay 自付余额保持大于 $0。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 4, 17],
           steps: [
-            "登录 Google Cloud 结算 → 赠金页核对本月新增赠金批次（12 个月滚动有效，账单更新可能有延迟，隔天复核更准）。",
+            "登录 Google Cloud 结算 → 赠金页核对本月新增赠金批次（12 个月滚动有效，账单更新可能有延迟，可隔天复核）。",
             "若使用 Prepay 账户，确认自付余额未归零（归零会连带暂停赠金调用）。"
           ]
         },
         {
           id: "chk-colab-rollover",
           title: "每月检查 Colab CU 滚存（约 90 天过期）并清空僵尸会话",
-          summary: "Colab 单元约 90 天滚存（Pro 约 600 封顶），快到期的算力记得拿来跑批量超分、转录或渲染。",
+          summary: "Colab 单元约 90 天滚存（Pro 约 600 封顶），快到期的算力可用于批量超分、转录或渲染。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 3, 6, 7],
           steps: [
             "终端执行 colab usage && colab sessions，确保无意外挂机的残留实例。",
-            "若有即将满 90 天过期的 CU，集中安排一批历史素材超分、faster-whisper 字幕转录或 Blender/ComfyUI 批量出片。"
+            "若有即将满 90 天过期的 CU，集中安排一批历史素材超分、faster-whisper 字幕转录或 Blender / ComfyUI 批量出片。"
           ]
         },
         {
           id: "chk-flow-burn",
-          title: "月末前消耗将清零的 Flow 月度视频点 & Flow Music 积分",
+          title: "月末前消耗将清零的 Flow 月度视频点与 Flow Music 积分",
           summary: "Flow 与 Flow Music 积分池按月结算，日常优先消耗每日 50 点当天清零额度。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [1, 2, 9],
           steps: [
             "查看 flow.google.com 与 flowmusic.app 头像面板剩余积分。",
-            "每日 50 点当天清零优先消耗；月末前用剩余月度点批量补足片头 BGM 曲库与常用镜头素材库，然后用 Colab 做 60fps 补帧或二创加工。"
+            "每日 50 点当天清零优先消耗；月末前用剩余月度点批量补足片头 BGM 曲库与常用镜头素材库。"
           ]
         },
         {
           id: "chk-quota-monitor",
           title: "日常监控各独立池余量并及时切换备用池",
-          summary: "单一池子触及 5 小时或周上限时立刻切换，不中断工作流。",
+          summary: "单一池子触及 5 小时或周上限时立刻切换，避免工作流中断。",
           tiers: ["pro", "ultra5", "ultra20"],
-          sources: [5, 9, 13, 14],
           steps: [
             "Antigravity CLI 敲 /usage 看模型分组余量；Gemini 网页端访问 gemini.google.com/usage 查看账号限额状态。",
             "编程池吃紧时，把资料汇总、长文重构与视频审片切给 AI Studio 网页每日重置池或 Gemini 桌面端 Work 模式。"
@@ -1210,13 +1416,13 @@
     {
       id: "ben-api-studio",
       cat: "api",
-      title: "1. Google Cloud / Gemini API 月度赠金 + Google AI Studio",
+      title: "1. Google Cloud / Gemini API 月度赠金 + AI Studio",
       sub: "Pro $10/月（年 $120）· Ultra 5x $40/月（年 $480）· Ultra 20x $100/月（年 $1,200）",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 4, 5, 9, 10, 11, 15, 16, 17],
+      link: { label: "打开 AI Studio", url: "https://aistudio.google.com/" },
       quota: [
-        "月度赠金：Pro $10、Ultra 5x $40、Ultra 20x $100（12 个月有效可滚存；Plus 与家庭组成员不可领）。",
-        "AI Studio 网页端另享「每日重置独立池」+ 100 万+上下文（Playground / Run Settings / Compare / Get code / Build / Stream Realtime）。",
+        "月度赠金：Pro $10、Ultra 5x $40、Ultra 20x $100（12 个月有效可滚存；家庭组成员不可领）。",
+        "AI Studio 网页端另享「每日重置独立池」+ 100 万+ 上下文（Playground / Run Settings / Compare / Build / Stream Realtime）。",
         "隐私升级：绑定结算账号升为付费层级后，输入数据不再用于训练模型。"
       ],
       claim: [
@@ -1229,10 +1435,10 @@
         "接效率工具（零代码）：沉浸式翻译、Cherry Studio、Chatbox、Obsidian Copilot、Pot/Bob 选 Google Gemini 填入 Key。",
         "接自动化/脚本：n8n、Dify、飞书机器人定时摘要，或批量翻译 Markdown、素材图打标。",
         "AI Studio Build（aistudio.google.com/apps）：自然语言生成网页/Android 原型一键发布 Cloud Run（替代即将下线的 Firebase Studio）。",
-        "Antigravity 调 Omni/Veo API 后台出片（[4]）、或部署 garycaogan/gary-hf-cloud-render 做 Cloud 渲染（1080p ~$0.08/分钟，[9]）。"
+        "Antigravity 调 Omni/Veo API 后台出片，或部署 Cloud Run 视频渲染服务。"
       ],
       pitfalls: [
-        "用 API 调视频模型（如 Omni 1.2 Flash）：参考片最长 10 秒、必须先去音轨、参考片时长需 ≥ 成片时长、未指定分辨率默认 720p（约 $1.58/条），务必先用 360p 试跑！",
+        "用 API 调视频模型（如 Omni 1.2 Flash）：参考片最长 10 秒、必须先去音轨、参考片时长需 ≥ 成片时长、未指定分辨率默认 720p（约 $1.58/条），务必先用 360p 试跑。",
         "账单余额更新有延迟，隔天再核对实际余额；切忌将 API Key 硬编码上传到公开仓库。"
       ],
       codeTitle: "AI Studio API 密钥安全存放示例（~/.config/video-gen/.env）",
@@ -1242,69 +1448,69 @@
       id: "ben-colab",
       cat: "compute",
       title: "2. Google Colab 云端 GPU 算力（Compute Units）",
-      sub: "Plus 50 · Pro 200 · Ultra 5x 1,000（Pro+）· Ultra 20x 2,000 CU/月",
+      sub: "Pro 200 · Ultra 5x 1,000（Pro+）· Ultra 20x 2,000 CU/月",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 15, 16],
+      link: { label: "打开 Colab", url: "https://colab.research.google.com/" },
       quota: [
-        "每笔 CU 约 90 天滚存（Pro 最多可攒 ~600 CU）；仅主账号到账（试用期不发、家庭组不共享、韩区 Ultra 不含、中国大陆不可用）。",
+        "每笔 CU 约 90 天滚存（Pro 最多可攒 ~600 CU）；仅主账号到账（试用期不发、家庭组不共享、部分地区 Ultra 可能不含）。",
         "Pro 可开 T4(15-16G) / L4(22.5-24G) / A100(40/80G) / G4(96G)，H100 锁定，同型号双开报 412（可 L4+T4 混开）。",
-        "Ultra（Colab Pro+）全套开放含 H100，支持 24h 关浏览器后台运行及双开同型 L4（实测双路 L4 超分比单卡 A100 省 62% 算力）。"
+        "Ultra（Colab Pro+）全套开放含 H100，支持 24h 关浏览器后台运行及双开同型 L4（双路 L4 超分比单卡 A100 更省算力）。"
       ],
       claim: [
         "同账号登录 colab.research.google.com 自动生效；右上角连接小箭头 → View resources 查余额、Change runtime type 选卡。",
-        "底部中央蓝色星星图标可拉出内置 Gemini 副驾驶（Gemini 3.5 Flash / 3.1 Pro），不懂 Python 也能直接动嘴装包改报错。",
-        "终端接入官方 CLI：uv tool install google-colab-cli && colab usage（授权时全选 3 个 scope 防 401）；VS Code 可装 googlecolab.colab-vscode。"
+        "底部中央蓝色星星图标可拉出内置 Gemini 副驾驶，可直接用自然语言装包和修报错。",
+        "终端接入官方 CLI：uv tool install google-colab-cli && colab usage（授权时全选所有权限 scope 防 401）；VS Code 可装 googlecolab.colab-vscode。"
       ],
       usage: [
-        "平替 Wink 批量画质修复（[2]）：Real-ESRGAN 超分 + ffmpeg/RIFE 补帧 + RVM 抠像输出 ProRes 4444 .mov，20s 窗口断点续跑，刻意不装 basicsr/realesrgan 防 torchvision 报错。",
-        "Blender 3D 光追渲染 + Gemini Omni 实拍化（[3][7]）：用 --denoiser oidn，L4 带硬件 RT Core 比 A100 省 4.7 倍、比 T4 省 3 倍。",
-        "ComfyUI + MiniMax H3 有声视频（[3][6][7]）：aria2c -x 16 -s 16 直拉 42–55GB 到临时盘（2–5 分钟完成冷启动）；爆款二创用 3 关键帧桥接。",
-        "高频批处理（[6]）：Z-Image-Turbo 绘图、faster-whisper / whisper-large-v3-turbo 10x 速字幕、Qwen3-TTS 配音克隆、MinerU 4.2 PDF 转 MD、vLLM Qwen3.5-9B 并发、混元 3D 2.1（先去白底）、RVC/LoRA 微调、G4 96GB 拉 321B 私人大模型接口、WanGP/camenduru 一键包。"
+        "批量画质修复与抠像：Real-ESRGAN 超分 + ffmpeg/RIFE 补帧 + RVM 抠像输出 ProRes 4444 .mov，20s 窗口断点续跑，避免装不兼容的旧版依赖。",
+        "Blender 3D 光追渲染 + 视频实拍化：开启 --denoiser oidn，优先用带硬件 RT Core 的 L4（比 A100 和 T4 都省算力）。",
+        "ComfyUI + MiniMax H3 有声视频：使用 aria2c -x 16 -s 16 直拉大模型到临时盘（2–5 分钟完成冷启动）；长片二创可用 3 关键帧桥接。",
+        "高频批处理：Z-Image-Turbo 绘图、faster-whisper 10x 速字幕、Qwen3-TTS 配音克隆、MinerU PDF 转 MD、vLLM 并发、混元 3D（先去白底）、G4 96GB 拉 321B 大模型接口。"
       ],
       pitfalls: [
         "开机发呆也扣单元，且扣费有 10–30 分钟延迟：结束必须 colab stop + colab sessions 确认清零。",
         ">30 分钟重任务别用 colab exec 干等断线：用 start_new_session=True 放机内后台跑，本地 30–45s 短轮询 + nohup 定时停机保险丝；>15MB 文件切 1.5MB 分片上传。",
-        "禁止短时间狂刷抢卡（曾有 30 分钟刷 200+ 次封号案例）；遵循许可证地区限制（先查机房地区），严禁代理、挖矿、直播推流、deepfake。"
+        "禁止短时间狂刷抢卡（高频请求易封号）；遵守地区许可，严禁代理、挖矿、直播推流或违规合成。"
       ]
     },
     {
       id: "ben-flow",
       cat: "media",
       title: "3. Google Flow（视频/图像）+ Flow Music（独立商用配乐池）",
-      sub: "整合原 Whisk / ImageFX · Flow 月度 200 / 1,000 / 10,000 / 25,000 点 + 每日 50 点 · Flow Music 10,000–30,000 点",
+      sub: "整合原 Whisk / ImageFX · Flow 1,000 / 10,000 / 25,000 点 + 每日 50 点 · Flow Music 10,000–30,000 点",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 4, 8, 9, 10, 11, 15, 16],
+      link: { label: "打开 Google Flow", url: "https://flow.google.com/" },
       quota: [
-        "Flow 视频点：Plus 200、Pro 1,000（+每日 50 点当天清零优先扣，最高 1080p，≤10s 免费超分）、Ultra 5x 10,000、Ultra 20x 25,000（解锁 4K）。",
-        "Flow 内用 Nano Banana 2 生图实测不扣视频点；Omni 15s 参考参考消耗 360p 20点 / 720p 60点，Veo 3.1 Lite 5–10点（以生成前页面提示为准）。",
-        "Flow Music Plus（Lyria 3 Pro / 3.5，自带商用授权）：独立积分池（[1] 记 Pro 10,000 点/月；[9] 核实 Ultra 5x/20x 均为 30,000 点/月）。"
+        "Flow 视频点：Pro 1,000（+每日 50 点当天清零优先扣，最高 1080p，≤10s 免费超分）、Ultra 5x 10,000、Ultra 20x 25,000（解锁 4K）。",
+        "Flow 内用 Nano Banana 2 生图不扣视频点；Omni 15s 参考约消耗 360p 20 点 / 720p 60 点，Veo 3.1 Lite 约 5–10 点（以提交前页面提示为准）。",
+        "Flow Music Plus（Lyria 3 Pro / 3.5，自带商用授权）：独立积分池（Pro 约 10,000 点/月，Ultra 通常为 30,000 点/月，以账号实际页面为准）。"
       ],
       claim: [
         "Flow 视频：使用订阅账号登录 flow.google.com 自动可用。",
         "Flow Music（极易漏领）：必须单独打开 flowmusic.app（或 flowmusic.google）点右上角 Log in 登录激活，才能解锁每月独立商用配乐池。"
       ],
       usage: [
-        "锁角色不崩脸工作流：Nano Banana 生成正/侧/全身素颜标准脸存入 Ingredients（每次换场景务必重新上传原始标准脸，勿拿改过的图继续改）；首镜头后进 Scenebuilder，同景用 Extend、硬切用 Jump To 或片尾「保存快照」贴到下段开始帧。",
-        "省点策略：先在 Gemini 敲定分镜；先用 360p 试动作（有人脸远景从 720p 起步）；Flow 自己出的片直接在 Flow 内超分（10s 内免费），不必绕路 Colab。",
-        "真人参考视频过审技巧（[4]）：本地用 Depth-Anything-V2 把原片洗成深度灰模视频拖进 Flow（点「+」切「视频」标签确认底部显示 15 秒，勿同时挂多人合成图）。",
-        "批量化：Chrome 装 Flow 自动化扩展设低并发 1–2 路 + 随机间隔；Flow Music 按「主题/情绪/曲风/人声/BPM/乐器」六要素出配乐。"
+        "锁角色不崩脸工作流：Nano Banana 生成正/侧/全身素颜标准脸存入 Ingredients（每次换场景重新上传原始标准脸，勿叠改）；首镜头后进 Scenebuilder，同景用 Extend、硬切用 Jump To 或片尾「保存快照」贴到下段开始帧。",
+        "省点策略：先在 Gemini 敲定分镜；先用 360p 试动作（有人脸远景从 720p 起步）；Flow 出的片直接在 Flow 内超分（10s 内免费）。",
+        "真人参考视频过审技巧：本地用 Depth-Anything-V2 把原片转成深度灰模视频拖进 Flow（点「+」切「视频」标签确认底部显示 15 秒，勿同时挂多人合成图）。",
+        "Flow Music 可按「主题 / 情绪 / 曲风 / 人声 / BPM / 乐器」六要素直接生成并导出 MP3/WAV。"
       ],
       pitfalls: [
-        "提交前务必确认底部时长确实显示 15 秒，避免「+」弹窗停在最新图片导致按 8 秒纯图误扣点。",
-        "gflow-cli（github.com/ffroliva/gflow-cli）属于非官方接口工具（仅传图、默认 360p 且有改版/风控风险），求稳建议优先走官方网页。"
+        "提交前务必确认底部时长确实显示 15 秒，避免「+」弹窗停在图片标签导致按 8 秒纯图误扣点。",
+        "第三方非官方 gflow-cli 工具仅传图且存在接口改版与风控风险，求稳建议优先走官方网页。"
       ]
     },
     {
       id: "ben-multi-pool",
       cat: "agent",
-      title: "4. 多独立额度池：Gemini App + Antigravity (IDE / agy CLI) + AI Studio",
-      sub: "一份订阅拆出 3+ 套互不抢额度的核心计算池",
+      title: "4. 多独立额度池：Gemini App + Antigravity (agy CLI) + AI Studio",
+      sub: "一份订阅拆出多套互不抢占额度的核心计算池",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 5, 9, 11, 13, 14, 15, 16],
+      link: { label: "查看 Gemini 用量", url: "https://gemini.google.com/usage" },
       quota: [
-        "Gemini 网页与桌面 App：Pro 4x 免费额度 + 100 万上下文；Ultra 5x/20x 解锁 Carbon / Deep Think / Spark / Live Translate 优先体验，Mac 桌面端 Work 模式可直操本地文件且 MCP 额度与 Antigravity 独立。",
-        "Antigravity / agy CLI：按 5 小时 + 周上限计费，/usage 中 Gemini 模型为一组，Claude Opus/Sonnet 5.5 与 GPT-OSS 120B 为另一组。",
-        "AI Studio 网页端：每日重置独立池，与前两者完全分开算。"
+        "Gemini 网页与桌面 App：Pro 4x 免费额度 + 100 万上下文；Ultra 5x/20x 解锁 Carbon / Deep Think / Spark / Live Translate 优先体验，Mac 桌面端 Work 模式可直操本地文件且 MCP 额度独立。",
+        "Antigravity / agy CLI：按 5 小时 + 周上限计费，/usage 中 Gemini 模型为一组，Claude Opus/Sonnet 与 GPT-OSS 为另一组。",
+        "AI Studio 网页端：每日重置独立池，与前两者完全分开计算。"
       ],
       claim: [
         "网页/桌面端余量核对：访问 gemini.google.com/usage；命令行运行 agy 后敲 /usage 和 agy models 查实时池子与模型列表。",
@@ -1312,8 +1518,8 @@
       ],
       usage: [
         "Google Drive 共享内存总线：代码、规则、进度同步上云，研究/审长片/百页文档走 AI Studio 或 Gemini App，写代码跑测试走 Antigravity 并互相 Review。",
-        "agy CLI 常用指令：/model 切模型、/effort 调推理深度、/swarm 显式多智能体并发（新版本不手动敲不私自拉群）、/learn 沉淀规矩、/compact 压缩上下文。",
-        "DeepMind 工程师 3 个 Neon 省配额习惯：GEMINI.md 缩到一屏内防模型耗 Thinking Token 化解冲突；重指令走 /skills 按需加载；长任务阶段落盘交接。"
+        "agy CLI 常用指令：/model 切模型、/effort 调推理深度、/swarm 显式多智能体并发、/learn 沉淀规则、/compact 压缩上下文。",
+        "省配额习惯：全局规则缩到一屏内减少无效思考消耗；重指令走 /skills 按需加载；长任务阶段落盘交接。"
       ],
       pitfalls: [
         "Google Drive 不是 Git：切忌 Gemini App 与 Antigravity 同时修改同一个文件，且 Gemini App 无法直接删除文件。"
@@ -1322,12 +1528,12 @@
     {
       id: "ben-tasks-scheduled",
       cat: "agent",
-      title: "5. Gemini Tasks 远程 2 核 8G 云电脑 & Scheduled Actions 定时任务",
-      sub: "自带美国出口 Debian 12 远程环境 + 多子智能体并行调研自动落盘 Docs + 每日定时简报",
+      title: "5. Gemini Tasks 远程 2 核 8G 云电脑 & Scheduled Actions",
+      sub: "自带美国出口 Debian 12 远程环境 + 并行调研落盘 Docs + 每日定时简报",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 12],
+      link: { label: "打开 Gemini", url: "https://gemini.google.com/" },
       quota: [
-        "Tasks 远程电脑（作者实测，未核实官方公开限额）：2 核 CPU、8GB 内存、Debian 12、美国网络出口，可正常访问 Google 与 GitHub。",
+        "Tasks 远程电脑规格参考：2 核 CPU、8GB 内存、Debian 12、美国网络出口，可正常访问 Google 与 GitHub。",
         "支持多子智能体并行检索公开报告，完成后直接调用 Drive / Docs 生成带可点击参考文献的完整文档。",
         "Scheduled Actions：支持按天/周期在后台自动触发检索与汇总。"
       ],
@@ -1337,8 +1543,8 @@
         "定时任务入口：Gemini 网页左侧打开「Scheduled」→ 在 Describe a task 中写入频率与输出格式。"
       ],
       usage: [
-        "替代轻量 VPS 跑临时 Python 脚本、测代码、抓公开网页或查看网络连通性。",
-        "配合多子智能体执行行业竞品调研（如 HBR/麦肯锡/BCG 报告并行检索），自动生成 Google Docs 再一键导入 NotebookLM 蒸馏。",
+        "替代轻量 VPS 跑临时 Python 脚本、测代码、抓公开网页或检查网络连通性。",
+        "配合多子智能体执行行业竞品调研，自动生成 Google Docs 再一键导入 NotebookLM 蒸馏。",
         "配置每天 7:30 晨间简报 Scheduled Action：自动汇总过去 24h Gmail 紧急邮件与当日 Calendar 日程。"
       ],
       pitfalls: [
@@ -1348,13 +1554,13 @@
     {
       id: "ben-notebook",
       cat: "office",
-      title: "6. Gemini Notebook（原 NotebookLM）高配额研究与工作室",
-      sub: "单本支持 300–600 来源 · 最多 500 本 · 4–5x 生成额度 · 无水印导出播客与幻灯片",
+      title: "6. Gemini Notebook（NotebookLM）高配额研究工作室",
+      sub: "单本支持 300–600 来源 · 最多 500 本 · 4–5x 生成额度 · 无水印导出",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 9, 15],
+      link: { label: "打开 NotebookLM", url: "https://notebooklm.google.com/" },
       quota: [
-        "单本来源上限（[9] 实测核对）：免费版 50 个、AI Pro 300 个、Ultra 20TB 档 500 个、Ultra 30TB 档 600 个；单文件上限 200MB 或 50 万字，最多建 500 本。",
-        "4–5x 生成额度（按每 5 小时滚动刷新）；满额时可点 Generate later 排入后台队列自动跑完。",
+        "单本来源上限：免费版 50 个、AI Pro 300 个、Ultra 20TB 档 500 个、Ultra 30TB 档 600 个；单文件上限 200MB 或 50 万字，最多建 500 本。",
+        "4–5x 生成额度（每 5 小时滚动刷新）；满额时可点 Generate later 排入后台队列自动跑完。",
         "支持无水印导出双人播客（Deep Dive / Brief / Critique）、视频概览、详细演示文稿/演讲用幻灯片（逐页改导 PDF）、思维导图、闪卡与测验。"
       ],
       claim: [
@@ -1362,8 +1568,8 @@
         "Chrome 推荐搭配安装批量导入扩展：NotebookLM Web Importer、YouTube to NotebookLM、NotebookLM Tools / WebSync。"
       ],
       usage: [
-        "长文蒸馏防幻觉闭环：用 Web Importer 一次灌入 20–80 份一手研报/网页/YouTube 播单 → 用「事实抽提提示词」抠出带精确引用编号的数据与反共识切入点 → 回到 Gemini 4 分段成稿。",
-        "选择性提问与多模态输出：可只勾选部分来源提问；通勤听 10–15 分钟中文双人音频播客，或导出两种模式幻灯片。"
+        "长文蒸馏防幻觉闭环：用 Web Importer 一次灌入 20–80 份一手研报/网页/YouTube 播单 → 用「事实抽提提示词」提取带精确引用编号的数据与切入点 → 回到 Gemini 分段成稿。",
+        "选择性提问与多模态输出：可只勾选部分来源提问；生成 10–15 分钟中文双人音频播客或导出幻灯片。"
       ],
       pitfalls: [
         "Notebook 读 YouTube 主要依赖字幕，无字幕纯画面演示会漏信息。",
@@ -1373,10 +1579,10 @@
     {
       id: "ben-chrome-autobrowse",
       cat: "agent",
-      title: "7. Chrome Auto browse 自动浏览代理 & 侧栏生态协同",
+      title: "7. Chrome Auto browse 自动浏览代理 & 侧栏协同",
       sub: "独立额度池跨站比价填表 · @gemini 地址栏召唤 · 10 标签页横向对比",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 11, 15],
+      link: { label: "打开 Connected Apps", url: "https://gemini.google.com/customize/connectors" },
       quota: [
         "Chrome Auto browse（及 Ultra 优先覆盖的 Project Mariner）走独立付费额度池，Ultra 享有更高执行配额。",
         "按地区逐步灰度开放（美区最先完整可用）；无痕模式下侧栏协同与关联应用均不可用。"
@@ -1386,8 +1592,8 @@
         "进入 gemini.google.com/customize/connectors 依次授权 Workspace、搜索、YouTube、Google 相册（Personal Intelligence）。"
       ],
       usage: [
-        "触发 Auto browse：无需切特殊模式，直接点 Chrome 右上角「问问 Gemini」输入多步任务（如跨站查酒店比价、挑货加购），确认右侧自动生成的方案后点「启动任务」，标签页出现蓝色托管边框；顶部随时点「⏸ 接管任务」。",
-        "日常 4 大快捷动作：地址栏敲 @gemini 按 Tab 直接问；侧栏敲 @ 最多挂 10 个已开标签页横向比对；在 Docs 页自动读取整份文档；把高频总结/翻译模板存成 / Skill。",
+        "触发 Auto browse：点 Chrome 右上角「问问 Gemini」输入多步任务（如跨站查酒店比价、挑货加购），确认右侧方案后点「启动任务」，标签页出现蓝色托管边框；顶部随时点「暂停/接管任务」。",
+        "日常快捷动作：地址栏敲 @gemini 按 Tab 直接问；侧栏敲 @ 最多挂 10 个已开标签页横向比对；在 Docs 页自动读取整份文档；把高频总结/翻译模板存成 / Skill。",
         "YouTube 播放页直接拆解长视频要点与时间戳，一键写入 Docs / Calendar / Keep。"
       ],
       pitfalls: [
@@ -1398,21 +1604,21 @@
       id: "ben-workspace",
       cat: "office",
       title: "8. Google Workspace 办公全家桶 AI + gws 命令行",
-      sub: "Meet 24h 会议平替 Zoom · Calendar 多预约页平替 Calendly · Gmail/Docs/Sheets Canvas/Vids",
+      sub: "Meet 24h 会议 · Calendar 多预约页 · Gmail / Docs / Sheets Canvas / Vids",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 15, 16],
+      link: { label: "查看 gws CLI 仓库", url: "https://github.com/googleworkspace/cli" },
       quota: [
-        "Google Meet：从免费版 60 分钟强制断线升级为最长 24 小时多人会议 + 云端录屏存 Drive + 智能降噪 + YouTube 直播推流 + Take notes for me 自动纪要 + 实时翻译字幕。",
+        "Google Meet：从免费版 60 分钟升级为最长 24 小时多人会议 + 云端录屏存 Drive + 智能降噪 + YouTube 直播推流 + Take notes for me 自动纪要 + 实时翻译字幕。",
         "Google Calendar：解锁多个对外预约页 + 自动邮件提醒 + 跨多日历检测时间冲突。",
         "Gmail / Docs / Sheets Canvas / Slides / Google Vids / Gems：跨文件 @Drive 拉数、原地写入交互式仪表盘、Slides 一键转配音讲解视频。"
       ],
       claim: [
         "同账号直接打开 Gmail、Docs、Sheets、Meet、Calendar 即可使用右上角蓝色 Gemini 星星图标。",
-        "命令行爱好者可安装官方 gws（github.com/googleworkspace/cli），比 rclone 更省心地从终端接管 Drive/Gmail/Docs/Sheets。"
+        "命令行用户可安装官方 gws（github.com/googleworkspace/cli），比 rclone 更省心地从终端接管 Drive/Gmail/Docs/Sheets。"
       ],
       usage: [
-        "Gmail 侧栏调研对方背景 → 起草英文/商务回信 → 右侧直接发送，并用一键建档指令把截止日期和交付物自动存成 Google Docs 会议议程。",
-        "Sheets Canvas（Gemini Build Beta）：用自然语言要求生成带 KPI 卡片、联动筛选器、预警行的月度复盘面板，点「批准」原地写公式；支持 Fill with Gemini 溯源。",
+        "Gmail 侧栏调研对方背景 → 起草商务回信 → 右侧直接发送，并用一键建档指令把截止日期和交付物自动存成 Google Docs 会议议程。",
+        "Sheets Canvas（Gemini Build Beta）：用自然语言生成带 KPI 卡片、联动筛选器、预警行的月度复盘面板，点「批准」原地写公式；支持 Fill with Gemini 溯源。",
         "固定 SOP 固化成专属 Gems（喂入历史样稿与写作规范），和 Chrome 侧栏 / Skills 互补。"
       ],
       pitfalls: [
@@ -1422,20 +1628,19 @@
     {
       id: "ben-genie-labs",
       cat: "media",
-      title: "9. Project Genie（Genie 4 世界模型）& Google Labs 附加工具",
+      title: "9. Project Genie（Genie 4 世界模型）& Google Labs 工具",
       sub: "Ultra 专属 Genie 4 一句话造可走入互动 3D 世界 · Photos / Stitch / Pomelli",
       tiers: ["ultra5", "ultra20"],
-      sources: [2, 8],
       quota: [
-        "Project Genie（Genie 4）：主要归属 Google AI Ultra（5x/20x），Pro 账号搜不到属于正常现象。",
-        "AI Pro 及以上在 Google Labs 生态还可顺带用 Photos 加量版 Photo-to-Video / Remix、Stitch（自然语言画 Web/App UI 原型）、Pomelli（输入官网抽品牌色与字体批量出营销图）。"
+        "Project Genie（Genie 4）：归属 Google AI Ultra（5x/20x），Pro 账号搜不到属于正常现象。",
+        "AI Pro 及以上在 Google Labs 生态还可使用 Photos 加量版 Photo-to-Video / Remix、Stitch（自然语言画 Web/App UI 原型）、Pomelli（抽官网品牌色与字体出图）。"
       ],
       claim: [
-        "Ultra 账号登录对应 Genie 4 入口即可体验；若网页端运行卡顿，可切到 Colab 内部通过代码调用 Genie 4 生成原始素材（[8]）。"
+        "Ultra 账号登录对应 Genie 4 入口即可体验；若网页端运行卡顿，可切到 Colab 内部通过代码调用 Genie 4 生成原始素材。"
       ],
       usage: [
-        "一句话生成自带原声、可交互走入的 3D 世界，还支持中途往世界里动态加入新物体（[8] 实测 2–4 秒响应）。",
-        "将 Colab 跑出来的 Genie 4 长原始素材丢给 Gemini 逐段打分剪辑，再接审片与去 AI 味文案闭环。"
+        "一句话生成自带原声、可交互走入的 3D 世界，还支持中途往世界里动态加入新物体（约 2–4 秒响应）。",
+        "将 Colab 跑出来的 Genie 4 原始长素材丢给 Gemini 逐段打分剪辑，再接审片与去 AI 味文案闭环。"
       ],
       pitfalls: [
         "中途往 Genie 4 世界里新加物体有时会偏小或出现在远处；生成原始素材时长较长，直接发容易穿帮，建议先让 Gemini 打分筛选高分片段再剪辑。"
@@ -1447,44 +1652,44 @@
       title: "10. 5TB–30TB 大容量云存储 & 1+5 家庭组共享",
       sub: "Pro 5TB（部分 10TB）· Ultra 5x 20TB · Ultra 20x 30TB · 最多 6 人共享且隐私隔离",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 10, 11, 15, 16],
+      link: { label: "打开家庭共享设置", url: "https://one.google.com/settings" },
       quota: [
-        "跨 Google Drive、Gmail、Google Photos 通用：Pro 5TB（[10] 注部分配置可达 10TB），Ultra 5x 20TB，Ultra 20x 30TB。",
+        "跨 Google Drive、Gmail、Google Photos 通用：Pro 5TB（部分配置可达 10TB），Ultra 5x 20TB，Ultra 20x 30TB。",
         "共享上限：最多拉 5 位家庭成员（含主号共 6 人）共用这一总容量池。"
       ],
       claim: [
         "打开 one.google.com/settings → 展开「管理家庭设置」→ 手动开启「与家人共享 Google One」并发送家庭组邀请。"
       ],
       usage: [
-        "直接挂载进 Google Colab 当高速大容量网盘，存放 Wink 平替批处理原始视频、Blender 资产、ComfyUI 输出成品。",
+        "直接挂载进 Google Colab 当高速大容量网盘，存放批处理原始视频、Blender 资产、ComfyUI 输出成品。",
         "配合 Google Drive 桌面端同步或 gws CLI，作为多池 AI 工具的共享内存总线。"
       ],
       pitfalls: [
-        "四大硬边界：① 云盘不会自动共享，必须管理员手动开；② 不会给每个家庭成员单独再发一份 5TB/20TB，且各人相册/邮件/文件默认互不可见；③ 家人用 Flow/Deep Research/Workspace AI 需年满 18 岁；④ API 赠金、Colab CU、Antigravity 高配额及 Pro 版 YouTube Lite 均不随家庭共享。"
+        "四大硬边界：① 云盘不会自动共享，必须管理员手动开启；② 各成员共用总池且相册/邮件/文件互不可见；③ 家人用 Flow/Deep Research/Workspace AI 需年满 18 岁；④ API 赠金、Colab CU、Antigravity 高配额及 Pro 版 YouTube Lite 均不随家庭共享。"
       ]
     },
     {
       id: "ben-life-hardware",
       cat: "life",
-      title: "11. 生活娱乐、硬件返现与开发者生态回血包",
-      sub: "YouTube Premium (Lite / 完整版 / Family) · Health · Home · Store 10% · Cloud 徽章 & NVIDIA 资格",
+      title: "11. 生活娱乐、硬件返现与开发者生态权益",
+      sub: "YouTube Premium · Health · Home · Store 10% 返现 · Cloud 徽章 & NVIDIA 资格",
       tiers: ["pro", "ultra5", "ultra20"],
-      sources: [1, 2, 9, 10, 11, 15],
+      link: { label: "打开 Google One 福利页", url: "https://one.google.com/benefits" },
       quota: [
-        "YouTube Premium：Pro 送主号独享 YouTube Premium Lite（大部分常规视频去广告，不含 Music 与 Shorts）；Ultra 口径并列——[1][2] 为 6 人 YouTube Premium Family（美区单买 $22.99/月），[10][11] 为完整个人版（含 Music/后台/下载），[9] 实测部分账号地区福利页不含此项。",
+        "YouTube Premium：Pro 送主号独享 YouTube Premium Lite（常规视频去广告，不含 Music 与 Shorts）；Ultra 视地区与账号周期可能为 6 人 YouTube Premium Family、个人完整版（含 Music/后台/下载），或部分地区福利页暂未开放。",
         "Google Health Premium & Health Coach（AI 个性化睡眠/恢复/健身教练）、Google Home Premium（自然语言搜监控录像、玻璃破碎/犬吠告警、更长留存）。",
         "Google Store 10% 硬件返现（官店买 Pixel/Watch/Buds/Nest 返 10% 商店抵用金）；开发者生态关联 Android Studio Gemini 增强、Cloud 技能徽章抵用金与 NVIDIA 开发者计划资格。"
       ],
       claim: [
-        "所有生活与硬件权益强依赖付款国家/地区，先登录 one.google.com/benefits 逐项点击激活。",
+        "生活与硬件权益强依赖付款国家/地区，先登录 one.google.com/benefits 逐项点击激活。",
         "开发者生态资格在关联 Google Developer Program 高级会员身份后（me.developers.google.com/benefits）一并查看。"
       ],
       usage: [
-        "如账号地区支持且已有独立 YouTube Premium 或家庭监控/健康订阅，核对激活后可退掉重复个人订阅回血。"
+        "如账号地区支持且已有独立 YouTube Premium 或家庭监控/健康订阅，核对激活后可退掉重复个人订阅降低月度支出。"
       ],
       pitfalls: [
         "免费试用期（如买 Pixel 送的 12 个月试用）下单通常不触发 Google Store 10% 返现，需正式付费期且位于支持国家（美/加/英/德/澳等）。",
-        "部分地区 Ultra 账号福利页可能精简为仅含核心 6 项，切勿未核对页面就假设必含 YouTube。"
+        "部分地区 Ultra 账号福利页可能仅含核心 6 项，激活前先核对页面实际显示内容。"
       ]
     }
   ];
@@ -1493,65 +1698,60 @@
     {
       id: "wf-1",
       title: "工作流 1：三套独立池并发 + Google Drive「共享内存总线」",
-      sources: [1, 5, 13, 14, 16],
-      desc: "解决单一窗口配额掉得快的问题：把研究、审片与代码开发拆给不同池子，用 Drive（或 Mac Gemini Work 模式）零复制接力。",
+      desc: "把研究、审片与代码开发拆给不同池子，用 Drive（或 Mac Gemini Work 模式）零复制接力。",
       nodes: [
         { step: "Step 1 · 云端准备", title: "Google Drive 双向同步", desc: "代码仓、架构规则、进度文档与 skills 放入 Drive 同步目录（或用 gws CLI 读写）。" },
-        { step: "Step 2 · AI Studio 每日池", title: "审长片 / 啃百页文档", desc: "丢给 AI Studio 网页端每日重置池（100万+上下文），一分不扣本地编程额度。" },
+        { step: "Step 2 · AI Studio 每日池", title: "审长片 / 啃百页文档", desc: "丢给 AI Studio 网页端每日重置池（100 万+ 上下文），不消耗本地编程额度。" },
         { step: "Step 3 · Gemini App 独立池", title: "Deep Research + 规划", desc: "调研竞品与全网资料，在 Drive 收件箱落盘清晰方案或任务清单。" },
         { step: "Step 4 · Antigravity 编程池", title: "agy 写代码跑测试", desc: "本地 Antigravity 读取 Drive 方案改多文件、跑单测，两边再交叉 Review 代码。" }
       ],
-      tip: "避坑：Drive 非 Git，勿两边同时写入同一文件；Gemini App 无法删文件；Antigravity 内开启 Orchestrator 分流更省周额度。"
+      tip: "Drive 非 Git，勿两边同时写入同一文件；Gemini App 无法删文件；Antigravity 内开启 Orchestrator 分流更省周额度。"
     },
     {
       id: "wf-2",
       title: "工作流 2：Gemini 4 + Antigravity 三通道全自动出片闭环",
-      sources: [4],
-      desc: "让 Antigravity 当总导演：看完参考视频 → 反推提示词 → 画定妆照 → 自动选通道出片 → 下载配回原声 → 抽 6 帧并排对比。",
+      desc: "由 Antigravity 总控：分析参考视频 → 反推提示词 → 画定妆照 → 自动选通道出片 → 配回原声 → 抽 6 帧比对。",
       nodes: [
         { step: "Step 1 · 拆片定角", title: "Gemini 4 看片 + 定妆", desc: "Antigravity 分析原片运镜节奏，生成角色定妆照（按服装特征认人，勿按左右位置）。" },
-        { step: "Step 2 · 通道 A（后台直出）", title: "Gemini API（吃月度赠金）", desc: "参考片 ≤10s、去音轨、先跑 360p 试构图。适合省心全自动后台轮询。" },
-        { step: "Step 3 · 通道 B（网页灰模）", title: "Google Flow（吃会员点数）", desc: "参考片可达 15s；真人视频先转 Depth-Anything-V2 深度灰模过审，Nano 2 免费生图。" },
-        { step: "Step 4 · 通道 C（兜底）& 验收", title: "外部 CLI + 抽帧比对", desc: "超 15s 多人复杂换位切 LibTV/Dreamina CLI（尾帧续写）；成品配回原声并抽 6 帧并排验收。" }
+        { step: "Step 2 · 通道 A（后台直出）", title: "Gemini API（用月度赠金）", desc: "参考片 ≤10s、去音轨、先跑 360p 试构图。适合省心全自动后台轮询。" },
+        { step: "Step 3 · 通道 B（网页灰模）", title: "Google Flow（用会员点数）", desc: "参考片可达 15s；真人视频先转 Depth-Anything-V2 深度灰模过审，Nano 2 免费生图。" },
+        { step: "Step 4 · 通道 C & 验收", title: "外部工具 + 抽帧比对", desc: "超 15s 多人复杂换位可切外部 CLI 尾帧续写；成品配回原声并抽 6 帧并排验收。" }
       ],
-      tip: "账单参照：Pro 跑通流程够用（实测两轮调试花掉 $6.05 赠金与 268 Flow 点），高频日更建议 Ultra 5x/20x。"
+      tip: "Pro 跑通流程够用（两轮调试约消耗 $6 赠金与 268 Flow 点），高频日更建议 Ultra 5x/20x。"
     },
     {
       id: "wf-3",
       title: "工作流 3：Ultra 全家桶内容生产接力（Gemini 总指挥流水线）",
-      sources: [1, 2, 7, 8],
-      desc: "最贵的放最后：方案文字最便宜先敲死，定妆图锁定长相，再出配乐和视频，网页跑不动的大渲染丢给 Colab。",
+      desc: "先把方案文字和定妆图锁死，再出配乐和视频，网页跑不动的大渲染丢给 Colab。",
       nodes: [
         { step: "Step 1 · 总指挥", title: "Gemini 出方案写分镜", desc: "定好 MV/短片结构、台词、镜头景别与每个工具的提示词。" },
         { step: "Step 2 · 定画面与配乐", title: "Nano Banana + Flow Music", desc: "先一次画齐所有关键帧锁脸；Flow Music (Lyria) 出整首歌并记下高潮秒数对齐镜头。" },
         { step: "Step 3 · 出片与重算", title: "Flow + Colab (L4/A100)", desc: "Flow 图生视频（或 Colab 跑 Blender 光追 / ComfyUI MiniMax H3 / FlashVSR+ 升 2K）。" },
-        { step: "Step 4 · 审片与去 AI 味", title: "Gemini 看片打分 + 改稿", desc: "把初剪丢回 Gemini 挑剔审片官逐秒挑毛病，最后用去 AI 味提示词润色发布文案（人工终核）。" }
+        { step: "Step 4 · 审片与润色", title: "Gemini 看片打分 + 改稿", desc: "把初剪丢回 Gemini 挑剔审片官逐秒挑毛病，再用去 AI 味提示词润色发布文案（人工终核）。" }
       ],
-      tip: "黄金铁律：Gemini 报的秒数会偏，必须人眼拖进度条复核；视频永远是最后一步才生成。"
+      tip: "Gemini 报的秒数有时会偏差，需人眼拖进度条复核；视频生成成本最高，永远放在最后一步。"
     },
     {
       id: "wf-4",
       title: "工作流 4：Tasks / Deep Research → Docs → NotebookLM 深度蒸馏",
-      sources: [1, 2, 9],
-      desc: "适合行业调研、长文写作与课程资料整理：先多智能体并行抓全网，再在 Notebook 锁死引用出处压死幻觉。",
+      desc: "适合行业调研、长文写作与课程资料整理：先多智能体并行抓全网，再在 Notebook 锁死引用出处。",
       nodes: [
-        { step: "Step 1 · 并行调研", title: "Tasks / Deep Research", desc: "拉起多子智能体检索数十上百篇权威报告与网页，自动写出带引用的 Google Docs。" },
+        { step: "Step 1 · 并行调研", title: "Tasks / Deep Research", desc: "拉起多子智能体检索权威报告与网页，自动写出带引用的 Google Docs。" },
         { step: "Step 2 · 批量灌库", title: "Web Importer 进 Notebook", desc: "连同官方 PDF、有字幕 YouTube 播单一次灌入同一笔记本（Pro 300 / Ultra 500–600 源）。" },
-        { step: "Step 3 · 事实蒸馏", title: "抽带编号事实库与提纲", desc: "先要求只基于来源提取硬数据、冲突点与反共识洞察，绝不直接一键代写。" },
-        { step: "Step 4 · 多模态成片", title: "播客 + 幻灯片 + 成稿", desc: "Studio 一键出无水印双人播客/演讲幻灯片，同时按事实骨架回 Gemini 4 分段成稿。" }
+        { step: "Step 3 · 事实蒸馏", title: "抽带编号事实库与提纲", desc: "先要求只基于来源提取硬数据、冲突点与反共识洞察，不直接一键代写。" },
+        { step: "Step 4 · 多模态成片", title: "播客 + 幻灯片 + 成稿", desc: "Studio 一键出无水印双人播客/演讲幻灯片，同时按事实骨架回 Gemini 分段成稿。" }
       ],
-      tip: "增补新来源后，已生成的播客和幻灯片不会自动更新，记得点重新生成。"
+      tip: "增补新来源后，已生成的播客和幻灯片不会自动更新，记得点击重新生成。"
     },
     {
       id: "wf-5",
-      title: "工作流 5：Mac 轻薄本 + Antigravity + 4 大官方/社区 CLI",
-      sources: [3, 6, 7, 16],
+      title: "工作流 5：轻薄本 + Antigravity + CLI 工具链",
       desc: "无需高配独显主机，在一个终端窗口内同时调度云端 A100/L4、GCP 赠金、Google Drive 与 Flow。",
       nodes: [
         { step: "CLI 1 · 算力", title: "google-colab-cli", desc: "终端调 T4/L4/A100 跑超分、Blender、MiniMax H3，跑完自动 colab stop。" },
         { step: "CLI 2 · 账单", title: "Developer Program 绑定", desc: "激活每月 $10–$100 赠金并绑定结算账号，CLI/脚本调 Gemini 与 Cloud 自动抵扣。" },
         { step: "CLI 3 · 网盘办公", title: "gws (Workspace CLI)", desc: "一条命令接管 Drive、Gmail、Docs、Sheets 大文件同步，省去折腾 rclone。" },
-        { step: "CLI 4 · 媒体（可选）", title: "gflow-cli / 浏览器 Skill", desc: "轻活注入角色图、查点数，重活如挂 15s 视频与下高清交回 Chrome 浏览器技能操作。" }
+        { step: "CLI 4 · 媒体", title: "Browser / Flow 协作", desc: "网页端控制 15s 视频与高清超分导出，本地脚本负责切片、灰模预处理与音轨合成。" }
       ],
       tip: "大文件（>15MB）走 colab upload 代理环境易卡超时，建议 1.5MB 分片或机房直接 git clone / aria2c 拉取。"
     }
@@ -1560,20 +1760,19 @@
   const PROMPTS = [
     {
       id: "cmd-colab-basics",
-      title: "1. google-colab-cli 安装、授权与保命/干活常用命令",
-      sources: [2, 3, 7],
-      desc: "授权时务必全选 3 个 OAuth scope；跑完任何任务必须 stop + sessions 确认清零。",
+      title: "1. google-colab-cli 安装、授权与常用命令",
+      desc: "授权时务必全选 OAuth scope；跑完任何任务必须 stop + sessions 确认清零。",
       code: `# 安装官方 CLI（需 Python 3.12+，推荐 uv）
 uv tool install google-colab-cli
 uv tool update-shell
 
-# 首次授权与日常保命三连
+# 首次授权与日常检查
 colab version
 colab usage        # 查剩余 CU、实时费率与运行中机器
 colab sessions     # 查有没有忘关的僵尸会话
 colab stop         # 关机（指定会话加 -s <name>）
 
-# 常用干活命令
+# 常用任务命令
 colab new -s work --gpu L4
 colab upload -s work local.py /content/local.py
 colab exec -s work --timeout 900 -f remote.py
@@ -1584,8 +1783,7 @@ colab run --gpu T4 check_gpu.py     # 一次性借卡跑完即销毁`
     {
       id: "cmd-colab-grab",
       title: "2. Colab 自动错峰抢卡脚本（含快速失败环境变量）",
-      sources: [3],
-      desc: "默认遇到 503 会傻等约 3 分钟；设 COLAB_CLI_ASSIGN_RETRIES=0 立即返回并间隔 30s 轮询（禁止高频狂刷）。",
+      desc: "默认遇到 503 会等约 3 分钟；设 COLAB_CLI_ASSIGN_RETRIES=0 立即返回并间隔 30s 轮询（勿高频狂刷）。",
       code: `while true; do
   for gpu in L4 A100 G4; do
     if COLAB_CLI_ASSIGN_RETRIES=0 colab new -s fast --gpu "$gpu"; then
@@ -1601,7 +1799,6 @@ done
     {
       id: "cmd-colab-rules",
       title: "3. 贴给 Agent 的 Colab 花钱铁律规则（防烧卡）",
-      sources: [3, 7],
       desc: "直接贴入项目规则文件或对话首条约束 Agent 行为。",
       code: `使用 Google Colab（colab 命令行）时遵守：
 1. 开机前先跑 colab usage 记余额；读不到余额就停下来问我。
@@ -1614,8 +1811,7 @@ done
     },
     {
       id: "pmt-antigravity-api",
-      title: "4. Antigravity 调 Gemini API 自动出片指令（吃月度赠金）",
-      sources: [4],
+      title: "4. Antigravity 调 Gemini API 自动出片指令（用月度赠金）",
       desc: "自动去音轨、按 10 秒上限切段、先出 360p 并抽 6 帧并排比对。",
       code: `帮我用 Gemini API 的视频模型（先列出可用模型，优先 gemini-omni-1.2-flash）做一段视频：
 参考视频：<原视频路径>，角色图：<定妆照路径们>，API 密钥在 <密钥文件路径>。
@@ -1629,21 +1825,19 @@ done
     },
     {
       id: "pmt-antigravity-flow",
-      title: "5. Antigravity 调 Google Flow 深度灰模出片指令（吃会员点数）",
-      sources: [4],
-      desc: "本地 Depth-Anything-V2 洗掉真人/版权信息防静默撤单，15 秒整条直出。",
+      title: "5. Antigravity 调 Google Flow 深度灰模出片指令（用会员点数）",
+      desc: "本地 Depth-Anything-V2 转深度灰模防退审，15 秒整条直出。",
       code: `帮我用 Google Flow 出一条视频（Flow 网址：https://flow.google.com/）。
 1. 先用 Depth-Anything-V2 把 <原视频路径> 转成深度灰模视频，转好告诉我，我来拖进 Flow 新项目；
-2. 用 gflow-cli（https://github.com/ffroliva/gflow-cli）把 <角色图路径们> 注入同一个项目，用 Nano Banana 2，不要扣视频点数；
-3. 用浏览器 skill 打开我的 Chrome：点「+」，先在「视频」标签挂灰模，确认底部显示 15 秒，再在「图片」标签勾单人角色图，不要挂多人合成图；
+2. 用浏览器打开 flow.google.com，在项目内用 Nano Banana 2 准备好单人角色图（不扣视频点数）；
+3. 点「+」，先在「视频」标签挂灰模，确认底部显示 15 秒，再在「图片」标签勾单人角色图，不要挂多人合成图；
 4. 先选 360p 跑一条，下载后配回原音轨，抽帧和原片对比给我看；
 5. 每次提交前报一下要扣多少点、还剩多少点。`
     },
     {
       id: "pmt-notebook-facts",
-      title: "6. NotebookLM（Gemini Notebook）「事实抽提 + 长文骨架」提示词",
-      sources: [2],
-      desc: "压制大模型幻觉与 AI 水味，强制每条数据附带来源引用编号。",
+      title: "6. NotebookLM「事实抽提 + 长文骨架」提示词",
+      desc: "压制大模型幻觉与套话，强制每条数据附带来源引用编号。",
       code: `请严格基于本笔记本中的全部来源（禁止引入来源之外的猜测），为我整理一份长文写作事实库：
 1. 【硬核数据与版本】：列出所有可验证的具体数字、定价、配额、日期与版本号，每条必须附来源引用编号。
 2. 【来源冲突与边界】：指出不同来源之间说法矛盾的地方，以及各工具/方案明确做不到的限制和坑点。
@@ -1653,7 +1847,6 @@ done
     {
       id: "pmt-workspace-ops",
       title: "7. Gemini Scheduled 晨间简报 / Sheets Canvas / Gmail 一键建档",
-      sources: [1, 2],
       desc: "日常办公全家桶最常复用的三条指令组合。",
       code: `【A. Scheduled Actions 晨间简报（每天 7:30）】
 请帮我创建一个名为「晨间简报」的 Scheduled Action。从下一次北京时间早上 7:30 开始，每天执行一次。检查我过去 24 小时的 Gmail 未读邮件和今天的 Google Calendar 日程，输出一份 3 分钟能看完的晨间简报：
@@ -1672,9 +1865,8 @@ done
 先帮我总结这封邮件里对方最关心的 3 个问题，起草一封简洁礼貌的回复给我看。我确认后，再把邮件里的截止日期、交付物和负责人整理成一张表格，新建一份 Google Docs 会议议程存进 Drive。`
     },
     {
-      id: "pmt-yanchuan-4",
-      title: "8. 言川实战 4 连提示词：MV 接力 / 剪辑方案 / 挑剔审片 / 文案去 AI 味",
-      sources: [8],
+      id: "pmt-creative-4",
+      title: "8. 视频与内容创作 4 连提示词：MV 接力 / 剪辑方案 / 挑剔审片 / 文案去 AI 味",
       desc: "适合 Gemini 网页/App 总指挥串联 Lyria、Nano Banana 与 Flow 的整套提示词。",
       code: `【1. 做 MV 4 步流】
 我想做一条 MV，主题是：[主题]，想传达的一句话是：[金句]，横屏 16:9。按 4 步推进，每步做完停下等我确认：
@@ -1707,26 +1899,6 @@ done
     }
   ];
 
-  const SOURCES = [
-    { id: 1, title: "最全面！Google AI 生态榨干指南（附生态协同实操场景）", author: "Adrian Punk", handle: "@AdrianPunk115", date: "2026-12-04", contrib: "Pro/Ultra 5x/20x 全盘算账、6 大核心权益实操、15 秒 Flow+Flow Music 闭环与 5 个原生生态协同", url: "https://x.com/AdrianPunk115/status/2128805551626981833" },
-    { id: 2, title: "榨干 Google AI Pro 全家桶硬核落地手册", author: "知识猫", handle: "@GeekCatX", date: "2026-11-26", contrib: "Colab 平替 Wink 批处理方案、Flow Ingredients+Scenebuilder、NotebookLM 抓取与事实抽提、Workspace 平替与 10 分钟清单", url: "https://x.com/GeekCatX/status/2125933350330515724" },
-    { id: 3, title: "超详细 Google Colab 教程｜8 种玩法、4 个实测，Google 会员费直接回本", author: "Leaf Yeah!", handle: "@leaf_sanren", date: "2026-11-28", contrib: "Colab 选卡费率对比、google-colab-cli 花钱铁律、4 项实测（超分/Blender 港城/MiniMax H3/二创桥接）与抢卡攻略", url: "https://x.com/leaf_sanren/status/2126661354790785099" },
-    { id: 4, title: "万字干货｜Gemini 4 + Antigravity，从 0 到 1 跑通全自动出片", author: "Leaf Yeah!", handle: "@leaf_sanren", date: "2026-11-17", contrib: "API 赠金 $5 预付激活、Gemini API / Flow 深度灰模 / 外部 CLI 三条出片通道与 Pro 真实账单", url: "https://x.com/leaf_sanren/status/2122673250778194327" },
-    { id: 5, title: "三套互不抢额度的核心池 + Google Drive 共享内存总线", author: "Leaf Yeah!", handle: "@leaf_sanren", date: "2026-11-28", contrib: "Antigravity / Gemini 网页端 / AI Studio 三池解耦架构、Drive 总线协作与 $200+/$1200+ 价值拆解", url: "https://x.com/leaf_sanren/status/2126530509136335348" },
-    { id: 6, title: "别让会员白送的显卡吃灰！榨干 Colab 算力的 8 种神仙用法", author: "AI 产品普洱", handle: "@linlin454136", date: "2026-11-25", contrib: "Plus 50～20x 2000 CU 实测成本表、8 种开源玩法（绘图/超分/Wan2.2/TTS/Whisper/MinerU/vLLM/混元3D）与封号避坑", url: "https://x.com/linlin454136/status/2125263852824559696" },
-    { id: "7", title: "用透 Google AI 200–1000 算力：Antigravity+Neon 遥控 Colab 保姆全攻略", author: "huangserva", handle: "@servasyy_ai", date: "2026-11-30", contrib: "MacBook Air + colab-cli 0.8.0 压测、Blender 选卡田忌赛马、aria2c 5 分钟冷启动、双路 L4 FlashVSR+ 及后台短轮询防烧卡", url: "https://x.com/servasyy_ai/status/2127254272651968897" },
-    { id: 8, title: "Google AI Ultra 全家桶实战全流程", author: "言川", handle: "@yanchuanlab", date: "2026-11-29", contrib: "Gemini 总指挥 6 工具分工表、Genie 4 造世界、Colab 跑重活及 MV/剪辑/审片/去 AI 味 4 套提示词", url: "https://x.com/yanchuanlab/status/2127010977082134986" },
-    { id: 9, title: "精选 12 篇文章帮你榨干 Google AI Ultra 账号价值", author: "铁柱AGI", handle: "@cgnot996", date: "2026-11-22", contrib: "Ultra 5x 实测核对（福利页地区差异、Flow 每日 50 点与确认扣点、Notebook 500/600 源、agy /usage 分组、Whisk/Jules 退场）", url: "https://x.com/cgnot996/status/2124435094924562659" },
-    { id: 10, title: "Google AI 订阅（Pro / Ultra）隐藏福利清单", author: "Tao Wang", handle: "@Tao100086", date: "2026-11-16", contrib: "Developer Credits、Colab CU、Flow AI Credits、开发者生态联动与 Google One 生活/存储/家庭共享全景清单", url: "https://x.com/Tao100086/status/2122143046209061286" },
-    { id: 11, title: "Google AI Ultra 权益汇总（5x 与 20x 两档）", author: "劳伦斯", handle: "@LawrenceW_Zen", date: "2026-11-15", contrib: "Ultra 5x/20x 五大核心板块汇总、Cloud 技能徽章抵用金与 NVIDIA 开发者计划资格", url: "https://x.com/LawrenceW_Zen/status/2121894795346055452" },
-    { id: 12, title: "Tasks 远程 2 核 8G 云电脑开关步骤", author: "Lovislexus", handle: "@Lovislexus", date: "2026-11-28", contrib: "Gemini Task settings 中打开 Network access for remote computer 的 5 步开启路径与实测配置", url: "https://x.com/Lovislexus/status/2126521351150416282" },
-    { id: 13, title: "Google Drive 串两套 Gemini 4 Neon 额度", author: "小墨同学", handle: "@xiaomovps", date: "2026-12-01", contrib: "Gemini App 与 Antigravity 独立额度通过 Drive 双向同步串联及交叉检查注意边界", url: "https://x.com/xiaomovps/status/2127556383604350976" },
-    { id: 14, title: "Gemini 网页/桌面端 Work 模式与 Antigravity 分池用法", author: "lingo", handle: "@lingo24", date: "2026-11-21", contrib: "明确 Gemini 网页端与桌面 App 共用独立池，Mac 桌面端 Work 模式可直操本地文件", url: "https://x.com/lingo24/status/2123990144130682881" },
-    { id: 15, title: "Pro 全家桶 8 项权益清单", author: "Unicorn", handle: "@ohayou792", date: "2026-12-05", contrib: "正价 Pro 除反重力外的 8 项权益速览（API 赠金、Colab、Neon、Flow、NotebookLM、办公、5T、生活）", url: "https://x.com/ohayou792/status/2129031686688247843" },
-    { id: 16, title: "隐藏福利与 4 个 CLI 工具链", author: "Jonny", handle: "@Jonnyhlkw", date: "2026-12-02", contrib: "把隐藏福利接进对话框的 4 个工具入口：google-colab-cli、Developer Program、gflow-cli、gws", url: "https://x.com/Jonnyhlkw/status/2128053506477375792" },
-    { id: 17, title: "领每月 Gemini API 赠金步骤（过滤渠道细节，仅保留领取口径）", author: "alley wu", handle: "@alleywu270684", date: "2026-12-02", contrib: "明确主号领取路径、Prepay 预充 $5 规则（自付余额归零会暂停剩余赠金）与 Plus/家庭组不可领边界", url: "https://x.com/alleywu270684/status/2128109579032838153" }
-  ];
-
   // State
   const STORAGE_KEY_CHK = "google_ai_guide_checklist_v1";
   const STORAGE_KEY_THEME = "google_ai_guide_theme_v1";
@@ -1739,20 +1911,7 @@ done
   let activeTier = "all";
   let activeCat = "all";
   let searchQuery = "";
-
-  // Helper: tier badge
-  function tierBadges(tiers) {
-    const map = {
-      pro: '<span class="badge pro">AI Pro</span>',
-      ultra5: '<span class="badge u5">Ultra 5x</span>',
-      ultra20: '<span class="badge u20">Ultra 20x</span>'
-    };
-    return tiers.map(t => map[t] || "").join(" ");
-  }
-
-  function srcTags(nums) {
-    return '<span class="src-tags">' + nums.map(n => `<span class="src-tag">[${n}]</span>`).join("") + '</span>';
-  }
+  let resetTimer = null;
 
   function escapeHtml(str) {
     return String(str)
@@ -1762,15 +1921,26 @@ done
       .replace(/"/g, "&quot;");
   }
 
+  function tierBadge(tiers) {
+    if (!tiers || tiers.length >= 3) return "";
+    if (!tiers.includes("pro") && tiers.includes("ultra5")) {
+      return '<span class="badge ultra">Ultra 专属</span>';
+    }
+    return "";
+  }
+
+  function extLinkBtn(link, sizeClass) {
+    if (!link) return "";
+    const cls = sizeClass ? `btn btn-soft ${sizeClass}` : "btn btn-soft";
+    return `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener" class="${cls}">${escapeHtml(link.label)} ${ICON_EXT}</a>`;
+  }
+
   // Render Checklist
   function renderChecklist() {
     const container = document.getElementById("checklistContainer");
     container.innerHTML = CHECKLIST_STAGES.map(stage => {
       const itemsHtml = stage.items.map(item => {
         const isDone = !!checkedMap[item.id];
-        const linkHtml = item.link
-          ? `<a href="${item.link.url}" target="_blank" rel="noopener" class="btn sm">${escapeHtml(item.link.label)} ↗</a>`
-          : "";
         const stepsHtml = item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
         return `
           <div class="check-item ${isDone ? "done" : ""}" data-id="${item.id}" data-tiers="${item.tiers.join(",")}" data-search="${escapeHtml(item.title + " " + item.summary + " " + item.steps.join(" "))}">
@@ -1779,16 +1949,16 @@ done
               <div class="check-main">
                 <label for="cb-${item.id}" class="check-title-line">
                   <span class="check-title">${escapeHtml(item.title)}</span>
-                  ${tierBadges(item.tiers)}
+                  ${tierBadge(item.tiers)}
                 </label>
                 <p class="check-summary">${escapeHtml(item.summary)}</p>
-                <div class="check-meta">
-                  <button type="button" class="btn sm toggle-step-btn" data-target="det-${item.id}">展开步骤</button>
-                  ${linkHtml}
-                  ${srcTags(item.sources)}
+                <div class="check-actions">
+                  <button type="button" class="btn btn-ghost btn-sm toggle-step-btn" data-target="det-${item.id}" aria-expanded="false" aria-controls="det-${item.id}">
+                    <span>查看步骤</span> ${ICON_CHEVRON}
+                  </button>
+                  ${extLinkBtn(item.link, "btn-sm")}
                 </div>
                 <div class="check-detail" id="det-${item.id}">
-                  <strong>操作步骤：</strong>
                   <ol>${stepsHtml}</ol>
                 </div>
               </div>
@@ -1800,7 +1970,7 @@ done
       return `
         <div class="stage-card" data-stage="${stage.id}">
           <div class="stage-header">
-            <h3>${escapeHtml(stage.title)}</h3>
+            <h2>${escapeHtml(stage.title)}</h2>
             <span class="stage-count" id="count-${stage.id}">0 / ${stage.items.length}</span>
           </div>
           ${itemsHtml}
@@ -1815,47 +1985,47 @@ done
     container.innerHTML = BENEFITS.map(b => {
       const searchStr = [b.title, b.sub, ...b.quota, ...b.claim, ...b.usage, ...b.pitfalls, b.code || ""].join(" ");
       const codeHtml = b.code
-        ? `<div class="b-block full">
-            <div class="inline-code-wrap">
-              <div class="inline-code-bar">
-                <span>${escapeHtml(b.codeTitle || "命令示例")}</span>
-                <button type="button" class="btn sm copy-btn" data-copy="${escapeHtml(b.code)}">复制</button>
-              </div>
-              <pre>${escapeHtml(b.code)}</pre>
+        ? `<div class="inline-code-wrap">
+            <div class="inline-code-bar">
+              <span>${escapeHtml(b.codeTitle || "命令示例")}</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy="${escapeHtml(b.code)}">${ICON_COPY} <span>复制</span></button>
             </div>
+            <pre>${escapeHtml(b.code)}</pre>
           </div>`
+        : "";
+      const headActions = (tierBadge(b.tiers) || b.link)
+        ? `<div class="benefit-head-actions">${tierBadge(b.tiers)}${extLinkBtn(b.link, "btn-sm")}</div>`
         : "";
       return `
         <article class="benefit-card" data-cat="${b.cat}" data-tiers="${b.tiers.join(",")}" data-search="${escapeHtml(searchStr)}">
           <div class="benefit-head">
-            <div>
-              <h3>${escapeHtml(b.title)}</h3>
+            <div class="benefit-head-main">
+              <div class="benefit-title-row">
+                <h3>${escapeHtml(b.title)}</h3>
+              </div>
               <p class="benefit-sub">${escapeHtml(b.sub)}</p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-              ${tierBadges(b.tiers)}
-              ${srcTags(b.sources)}
-            </div>
+            ${headActions}
           </div>
-          <div class="benefit-cols">
-            <div class="b-block">
-              <h4>📦 权益与档位规格</h4>
+          <div class="benefit-grid">
+            <div class="benefit-section">
+              <h4>额度与规格</h4>
               <ul>${b.quota.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
             </div>
-            <div class="b-block">
-              <h4>🔑 怎么领取 / 激活</h4>
+            <div class="benefit-section">
+              <h4>领取与激活</h4>
               <ol>${b.claim.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol>
             </div>
-            <div class="b-block full">
-              <h4>🛠️ 怎么使用 / 落地玩法</h4>
-              <ul>${b.usage.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-            </div>
-            <div class="b-block full danger-block">
-              <h4>🚨 避坑与使用边界</h4>
-              <ul>${b.pitfalls.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-            </div>
-            ${codeHtml}
           </div>
+          <div class="benefit-section benefit-divider">
+            <h4>实用玩法</h4>
+            <ul>${b.usage.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="pitfall-strip">
+            <h4>避坑提醒</h4>
+            <ul>${b.pitfalls.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          ${codeHtml}
         </article>
       `;
     }).join("");
@@ -1879,15 +2049,10 @@ done
       }).join("");
       return `
         <div class="workflow-card" data-search="${escapeHtml(searchStr)}">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
-            <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(w.title)}</h3>
-            ${srcTags(w.sources)}
-          </div>
-          <p style="margin:6px 0 0;font-size:0.86rem;color:var(--text-2);">${escapeHtml(w.desc)}</p>
+          <h3>${escapeHtml(w.title)}</h3>
+          <p class="workflow-desc">${escapeHtml(w.desc)}</p>
           <div class="flow-steps">${nodesHtml}</div>
-          <div class="callout ok" style="margin:8px 0 0;padding:10px 12px;">
-            <p style="margin:0;font-size:0.84rem;"><strong>实操提示：</strong>${escapeHtml(w.tip)}</p>
-          </div>
+          <div class="workflow-tip"><strong>提示：</strong>${escapeHtml(w.tip)}</div>
         </div>
       `;
     }).join("");
@@ -1901,10 +2066,10 @@ done
         <div class="code-card" data-search="${escapeHtml(p.title + " " + p.desc + " " + p.code)}">
           <div class="code-head">
             <div>
-              <strong>${escapeHtml(p.title)}</strong> ${srcTags(p.sources)}
+              <strong>${escapeHtml(p.title)}</strong>
               <div class="desc">${escapeHtml(p.desc)}</div>
             </div>
-            <button type="button" class="btn sm primary copy-btn" data-copy="${escapeHtml(p.code)}">一键复制</button>
+            <button type="button" class="btn btn-sm copy-btn" data-copy="${escapeHtml(p.code)}">${ICON_COPY} <span>复制</span></button>
           </div>
           <pre>${escapeHtml(p.code)}</pre>
         </div>
@@ -1912,21 +2077,7 @@ done
     }).join("");
   }
 
-  // Render Sources
-  function renderSources() {
-    const tbody = document.getElementById("sourcesTbody");
-    tbody.innerHTML = SOURCES.map(s => `
-      <tr data-search="${escapeHtml(s.title + " " + s.author + " " + s.handle + " " + s.contrib)}">
-        <td><span class="src-tag">[${s.id}]</span></td>
-        <td><strong>${escapeHtml(s.author)}</strong><br><span style="color:var(--text-2);font-size:0.8rem;">${escapeHtml(s.handle)}</span></td>
-        <td style="white-space:nowrap;">${escapeHtml(s.date)}</td>
-        <td><strong>${escapeHtml(s.title)}</strong><br><span style="color:var(--text-2);font-size:0.82rem;">${escapeHtml(s.contrib)}</span></td>
-        <td style="white-space:nowrap;"><a href="${s.url}" target="_blank" rel="noopener">查看原帖 ↗</a></td>
-      </tr>
-    `).join("");
-  }
-
-  // Progress & Filters
+  // Progress & Toggle All State
   function updateProgress() {
     const allItems = Array.from(document.querySelectorAll(".check-item"));
     const visibleItems = allItems.filter(el => !el.classList.contains("hidden-item"));
@@ -1935,7 +2086,7 @@ done
     const done = pool.filter(el => checkedMap[el.dataset.id]).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     document.getElementById("progressFill").style.width = pct + "%";
-    document.getElementById("progressText").textContent = `${done} / ${total} (${pct}%)`;
+    document.getElementById("progressText").textContent = `已完成 ${done} / ${total} (${pct}%)`;
 
     CHECKLIST_STAGES.forEach(st => {
       const stageEl = document.querySelector(`.stage-card[data-stage="${st.id}"]`);
@@ -1946,13 +2097,22 @@ done
       document.getElementById(`count-${st.id}`).textContent = `${stDone} / ${vis.length}`;
       stageEl.style.display = vis.length === 0 ? "none" : "";
     });
+
+    syncToggleAllBtn();
+  }
+
+  function syncToggleAllBtn() {
+    const btn = document.getElementById("toggleAllStepsBtn");
+    const visibleDetails = Array.from(document.querySelectorAll(".check-item:not(.hidden-item) .check-detail"));
+    const allOpen = visibleDetails.length > 0 && visibleDetails.every(d => d.classList.contains("open"));
+    btn.textContent = allOpen ? "收起全部步骤" : "展开全部步骤";
+    btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
   }
 
   function applyFilters() {
     const q = searchQuery.trim().toLowerCase();
     let visibleInActiveTab = 0;
 
-    // Checklist items
     document.querySelectorAll(".check-item").forEach(el => {
       const tiers = (el.dataset.tiers || "").split(",");
       const matchTier = activeTier === "all" || tiers.includes(activeTier);
@@ -1962,7 +2122,6 @@ done
       if (activeTab === "checklist" && show) visibleInActiveTab++;
     });
 
-    // Benefit cards
     document.querySelectorAll(".benefit-card").forEach(el => {
       const tiers = (el.dataset.tiers || "").split(",");
       const matchTier = activeTier === "all" || tiers.includes(activeTier);
@@ -1973,28 +2132,18 @@ done
       if (activeTab === "benefits" && show) visibleInActiveTab++;
     });
 
-    // Workflows
     document.querySelectorAll(".workflow-card").forEach(el => {
       const matchSearch = !q || (el.dataset.search || "").toLowerCase().includes(q);
       el.classList.toggle("hidden-item", !matchSearch);
       if (activeTab === "workflows" && matchSearch) visibleInActiveTab++;
     });
 
-    // Prompts
     document.querySelectorAll(".code-card").forEach(el => {
       const matchSearch = !q || (el.dataset.search || "").toLowerCase().includes(q);
       el.classList.toggle("hidden-item", !matchSearch);
       if (activeTab === "prompts" && matchSearch) visibleInActiveTab++;
     });
 
-    // Sources
-    document.querySelectorAll("#sourcesTbody tr").forEach(el => {
-      const matchSearch = !q || (el.dataset.search || "").toLowerCase().includes(q);
-      el.style.display = matchSearch ? "" : "none";
-      if (activeTab === "sources" && matchSearch) visibleInActiveTab++;
-    });
-
-    // Highlight table column on overview
     document.querySelectorAll("#tierCompareTable [data-tier-col]").forEach(cell => {
       cell.classList.toggle("col-hl", activeTier !== "all" && cell.dataset.tierCol === activeTier);
     });
@@ -2032,12 +2181,16 @@ done
 
   function updateThemeBtn(theme) {
     const btn = document.getElementById("themeToggle");
-    btn.textContent = theme === "dark" ? "☀️ 浅色模式" : "🌙 深色模式";
+    const isDark = theme === "dark";
+    btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+    const label = isDark ? "切换到浅色主题" : "切换到深色主题";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
   }
 
   // Copy handler
   async function copyText(text, btn) {
-    const orig = btn.textContent;
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -2051,11 +2204,15 @@ done
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      btn.textContent = "已复制 ✓";
+      btn.classList.add("is-copied");
+      btn.innerHTML = `${ICON_CHECK} <span>已复制</span>`;
     } catch (e) {
-      btn.textContent = "复制失败";
+      btn.innerHTML = `<span>复制失败</span>`;
     }
-    setTimeout(() => { btn.textContent = orig; }, 1400);
+    btn._copyTimer = setTimeout(() => {
+      btn.classList.remove("is-copied");
+      btn.innerHTML = `${ICON_COPY} <span>复制</span>`;
+    }, 1500);
   }
 
   // Init
@@ -2063,12 +2220,10 @@ done
   renderBenefits();
   renderWorkflows();
   renderPrompts();
-  renderSources();
   initTheme();
 
-  // Check initial hash
   const hashTab = (location.hash || "").replace("#", "");
-  if (["checklist", "overview", "benefits", "workflows", "prompts", "sources"].includes(hashTab)) {
+  if (["checklist", "overview", "benefits", "workflows", "prompts"].includes(hashTab)) {
     switchTab(hashTab);
   } else {
     applyFilters();
@@ -2080,19 +2235,27 @@ done
     if (btn) switchTab(btn.dataset.tab);
   });
 
-  document.querySelector(".tier-group").addEventListener("click", e => {
-    const pill = e.target.closest(".pill[data-tier]");
-    if (!pill) return;
-    activeTier = pill.dataset.tier;
-    document.querySelectorAll(".pill[data-tier]").forEach(p => p.classList.toggle("active", p === pill));
+  document.querySelector(".segmented").addEventListener("click", e => {
+    const seg = e.target.closest(".seg-btn[data-tier]");
+    if (!seg) return;
+    activeTier = seg.dataset.tier;
+    document.querySelectorAll(".seg-btn[data-tier]").forEach(b => {
+      const act = b === seg;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-pressed", act ? "true" : "false");
+    });
     applyFilters();
   });
 
   document.querySelector(".cat-filter").addEventListener("click", e => {
-    const pill = e.target.closest(".pill[data-cat]");
-    if (!pill) return;
-    activeCat = pill.dataset.cat;
-    document.querySelectorAll(".pill[data-cat]").forEach(p => p.classList.toggle("active", p === pill));
+    const chip = e.target.closest(".chip[data-cat]");
+    if (!chip) return;
+    activeCat = chip.dataset.cat;
+    document.querySelectorAll(".chip[data-cat]").forEach(c => {
+      const act = c === chip;
+      c.classList.toggle("active", act);
+      c.setAttribute("aria-pressed", act ? "true" : "false");
+    });
     applyFilters();
   });
 
@@ -2127,7 +2290,10 @@ done
       const det = document.getElementById(stepBtn.dataset.target);
       if (det) {
         const isOpen = det.classList.toggle("open");
-        stepBtn.textContent = isOpen ? "收起步骤" : "展开步骤";
+        stepBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        const label = stepBtn.querySelector("span");
+        if (label) label.textContent = isOpen ? "收起步骤" : "查看步骤";
+        syncToggleAllBtn();
       }
       return;
     }
@@ -2137,16 +2303,40 @@ done
     }
   });
 
-  document.getElementById("expandAllBtn").addEventListener("click", () => {
-    document.querySelectorAll(".check-detail").forEach(d => d.classList.add("open"));
-    document.querySelectorAll(".toggle-step-btn").forEach(b => { b.textContent = "收起步骤"; });
-  });
-  document.getElementById("collapseAllBtn").addEventListener("click", () => {
-    document.querySelectorAll(".check-detail").forEach(d => d.classList.remove("open"));
-    document.querySelectorAll(".toggle-step-btn").forEach(b => { b.textContent = "展开步骤"; });
+  document.getElementById("toggleAllStepsBtn").addEventListener("click", () => {
+    const visibleDetails = Array.from(document.querySelectorAll(".check-item:not(.hidden-item) .check-detail"));
+    const shouldOpen = !visibleDetails.every(d => d.classList.contains("open"));
+    document.querySelectorAll(".check-item:not(.hidden-item)").forEach(item => {
+      const det = item.querySelector(".check-detail");
+      const btn = item.querySelector(".toggle-step-btn");
+      if (det) det.classList.toggle("open", shouldOpen);
+      if (btn) {
+        btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+        const label = btn.querySelector("span");
+        if (label) label.textContent = shouldOpen ? "收起步骤" : "查看步骤";
+      }
+    });
+    syncToggleAllBtn();
   });
 
-  document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+  const resetBtn = document.getElementById("resetChecklistBtn");
+  function clearResetConfirm() {
+    if (resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
+    resetBtn.classList.remove("is-confirming");
+    resetBtn.textContent = "重置";
+  }
+
+  resetBtn.addEventListener("click", () => {
+    if (!resetBtn.classList.contains("is-confirming")) {
+      resetBtn.classList.add("is-confirming");
+      resetBtn.textContent = "确认重置？";
+      resetTimer = setTimeout(clearResetConfirm, 3000);
+      return;
+    }
+    clearResetConfirm();
     checkedMap = {};
     try { localStorage.removeItem(STORAGE_KEY_CHK); } catch (err) {}
     document.querySelectorAll(".check-box").forEach(cb => { cb.checked = false; });
@@ -2160,10 +2350,6 @@ done
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem(STORAGE_KEY_THEME, next); } catch (err) {}
     updateThemeBtn(next);
-  });
-
-  document.getElementById("printBtn").addEventListener("click", () => {
-    window.print();
   });
 })();
 </script>
